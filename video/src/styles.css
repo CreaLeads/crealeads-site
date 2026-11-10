@@ -1,0 +1,1001 @@
+/* Outfit : la police des titres du site, pour la page affichée dans le téléphone */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../node_modules/@fontsource-variable/outfit/files/outfit-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Inter variable (axes wght + opsz) : les gros titres passent automatiquement en Inter Display */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --bg: #0a0f0d;
+  --raised: #121a17;
+  --green: #40ce9b;
+  --green-light: #a6ebd0;
+  --white: #f2f6f4;
+  --grey: #7d8f87;
+  --red: #dc5b4a;
+}
+
+html,
+body {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+#frame {
+  transform-origin: 0 0;
+}
+
+/* Aucun transform / opacity / z-index sur le plateau et les calques :
+   pas de groupe isolé, les lueurs en screen voient tout le décor. */
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.n {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.layer,
+.scene,
+.vignette {
+  right: 0;
+  bottom: 0;
+}
+
+.blob {
+  mix-blend-mode: screen;
+}
+.mote {
+  border-radius: 50%;
+}
+.vignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse 82% 62% at 50% 47%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0.78) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* Bords des transitions : un anneau, une ligne de lumière */
+.wipe-ring {
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle closest-side,
+    rgba(64, 206, 155, 0) calc(100% - 120px),
+    rgba(64, 206, 155, 0.32) calc(100% - 26px),
+    rgba(166, 235, 208, 0.95) calc(100% - 5px),
+    #fff calc(100% - 2px),
+    rgba(166, 235, 208, 0) 100%
+  );
+}
+.wipe-light {
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(166, 235, 208, 0.4) 0%, rgba(64, 206, 155, 0.2) 30%, rgba(64, 206, 155, 0.05) 70%, rgba(64, 206, 155, 0) 100%);
+}
+.wipe-edge {
+  background: linear-gradient(90deg, rgba(166, 235, 208, 0) 0%, var(--green-light) 18%, #fff 50%, var(--green-light) 82%, rgba(166, 235, 208, 0) 100%);
+}
+
+/* Texte masqué : la boîte du mot déborde un peu pour ne couper ni accents ni jambages */
+.w {
+  display: inline-block;
+  padding: 0.16em 0.08em 0.24em;
+  margin: -0.16em -0.08em -0.24em;
+}
+.wi {
+  display: inline-block;
+}
+
+/* ─── Scène 4 : la chaîne ─── */
+.s4-halo {
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(64, 206, 155, 0.15) 0%, rgba(64, 206, 155, 0.06) 45%, rgba(64, 206, 155, 0) 100%);
+}
+.s4-shadow {
+  background: #000;
+  border-radius: 28px;
+  filter: blur(34px);
+}
+.s4-plate {
+  box-sizing: border-box;
+  border: 1.5px solid rgba(166, 235, 208, 0.08);
+  background: linear-gradient(180deg, #17221e 0%, #111915 100%);
+  box-shadow: inset 0 1px 0 rgba(242, 246, 244, 0.05);
+}
+.s4-tile {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  /* opaque : la lueur derrière ne doit déborder que sur les bords, jamais délaver l'icône */
+  background: linear-gradient(180deg, #19362b 0%, #142820 100%);
+  border: 1.5px solid rgba(64, 206, 155, 0.42);
+}
+.s4-tile svg {
+  width: 46px;
+  height: 46px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s4-label {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.s4-sub {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  color: var(--grey);
+  white-space: nowrap;
+}
+.s4-dot {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--green);
+}
+.s4-dot.soon {
+  background: transparent;
+  border: 2px solid rgba(166, 235, 208, 0.45);
+}
+.s4-port {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2.5px solid var(--green);
+}
+.s4-wire,
+.s4-trace {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.s4-wire .line {
+  stroke-width: 3;
+}
+.s4-wirecore {
+  color: var(--green-light);
+}
+/* l'étape à venir : gris-vert, éteinte */
+.s4-wirecore.dashed {
+  color: #4f6f63;
+}
+.s4-wirecore.dashed .line {
+  stroke-width: 2.5;
+}
+.s4-tile.soon {
+  background: linear-gradient(180deg, #19221e 0%, #141b18 100%);
+  border-color: #2f4a40;
+}
+.s4-tile.soon svg {
+  stroke: #5f8f7c;
+}
+.s4-label.soon {
+  color: #87a597;
+}
+/* la comète : traînes de plus en plus longues et pâles, tête blanche */
+.tr3 {
+  stroke-width: 2.5;
+  opacity: 0.3;
+}
+.tr2 {
+  stroke-width: 3.5;
+  opacity: 0.62;
+}
+.tr1 {
+  stroke-width: 4;
+  opacity: 0.9;
+}
+.s4-trace .head,
+.s4-wire .head {
+  stroke-width: 6.5;
+  opacity: 0.45; /* 4 copies superposées : ≈ 0.9 quand elles se recouvrent */
+}
+.s4-tracecore {
+  color: var(--green);
+}
+.s4-tracecore .tr1,
+.s4-wirecore .tr2 {
+  stroke: var(--green-light);
+}
+.s4-tracecore .head,
+.s4-wirecore .head {
+  stroke: #fff;
+}
+.s4-head,
+.s4-charge {
+  border-radius: 50%;
+  background: #fff;
+}
+.s4-ring {
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2.5px solid var(--green-light);
+}
+.s4-ring.big {
+  border-width: 4px;
+}
+.s4-badge {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #1c2a24;
+  border: 1.5px solid rgba(166, 235, 208, 0.55);
+  color: var(--green-light);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.s4-title {
+  text-align: center;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.accent {
+  color: var(--green);
+}
+
+/* ─── Scène 1 : l'accroche ─── */
+.s1-halo {
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(64, 206, 155, 0.2) 0%, rgba(64, 206, 155, 0.07) 45%, rgba(64, 206, 155, 0) 100%);
+}
+.s1-title {
+  white-space: nowrap;
+  text-align: center;
+  font-size: 104px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.s1-sub {
+  text-align: center;
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: rgba(242, 246, 244, 0.82);
+}
+
+/* (styles de l'accroche « site dans le téléphone », gardée dans s1-site-telephone.js) */
+.s1-bg {
+  background: radial-gradient(ellipse 70% 55% at 50% 48%, #0c1512 0%, #070b09 60%, #040605 100%);
+}
+.s1-shine {
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(166, 235, 208, 0.16) 0%, rgba(64, 206, 155, 0.06) 50%, rgba(64, 206, 155, 0) 100%);
+}
+.s1-phone-shadow {
+  border-radius: 64px;
+  background: #000;
+  filter: blur(40px);
+}
+.s1-phone {
+  box-sizing: border-box;
+  border-radius: 64px;
+  padding: 12px;
+  background: linear-gradient(160deg, #2a3833 0%, #0d1311 55%);
+  border: 2px solid rgba(166, 235, 208, 0.28);
+}
+.s1-phone .btn,
+.s2-phone .btn {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: #1c2723;
+}
+.s1-phone .btn.a {
+  left: -6px;
+  top: 190px;
+  height: 70px;
+}
+.s1-phone .btn.b {
+  left: -6px;
+  top: 280px;
+  height: 100px;
+}
+.s1-phone .btn.c {
+  right: -6px;
+  top: 250px;
+  height: 130px;
+}
+.s1-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 52px;
+  background: #edeeec;
+}
+.site {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 390px;
+  height: 836px;
+  transform-origin: 0 0;
+  color: #0f1a16;
+  background: linear-gradient(180deg, #cde8db 0%, #dcefe5 22%, #e9efec 48%, #edeeec 70%);
+}
+.site-nav {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  width: 366px;
+  height: 56px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  border: 1.5px solid rgba(15, 26, 22, 0.55);
+  background: rgba(255, 255, 255, 0.45);
+}
+.site-logo {
+  position: absolute;
+  left: 20px;
+  top: 13px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.site-logo b {
+  font-weight: 700;
+  color: #40ce9b;
+}
+.site-login {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  height: 39px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.site-halo {
+  position: absolute;
+  left: -30px;
+  top: -40px;
+  width: 240px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(64, 206, 155, 0.5) 0%, rgba(64, 206, 155, 0) 100%);
+}
+.site-pill {
+  position: absolute;
+  left: 50%;
+  top: 140px;
+  transform: translateX(-50%);
+  height: 30px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #e8ebe9;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5c6b64;
+}
+.site-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #40ce9b;
+}
+.site-h1 {
+  position: absolute;
+  left: 0;
+  top: 196px;
+  width: 390px;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 37px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.site-h1 .green {
+  color: #17936b;
+}
+.site-lead {
+  position: absolute;
+  left: 26px;
+  top: 300px;
+  width: 338px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #6b7a73;
+}
+.site-checks {
+  position: absolute;
+  left: 30px;
+  top: 410px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 30px;
+}
+.site-checks li::before {
+  content: '✓';
+  margin-right: 10px;
+  font-weight: 700;
+  color: #17936b;
+}
+.site-cta,
+.site-cta2 {
+  position: absolute;
+  left: 20px;
+  width: 350px;
+  height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26px;
+  font-size: 15px;
+}
+.site-cta {
+  top: 520px;
+  background: #0f1a16;
+  color: #f7f8f7;
+  font-weight: 700;
+}
+.site-cta2 {
+  top: 584px;
+  background: #fff;
+  border: 1px solid #d4dad6;
+  font-weight: 600;
+}
+.site-note {
+  position: absolute;
+  left: 0;
+  top: 654px;
+  width: 390px;
+  text-align: center;
+  font-size: 13px;
+  color: #8b9891;
+}
+.site-strike {
+  position: absolute;
+}
+.site-strike svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #40ce9b;
+  stroke-linecap: round;
+}
+
+/* ─── Scène 2 : le planning vide ─── */
+.s2-halo {
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(64, 206, 155, 0.13) 0%, rgba(64, 206, 155, 0.05) 50%, rgba(64, 206, 155, 0) 100%);
+}
+.s2-cell {
+  box-sizing: border-box;
+  border-radius: 22px;
+  border: 1.5px solid rgba(166, 235, 208, 0.05);
+  background: linear-gradient(180deg, #1a2420 0%, #121a17 100%);
+  box-shadow: inset 0 1px 0 rgba(242, 246, 244, 0.06);
+}
+.s2-appt {
+  position: absolute;
+  left: 14px;
+  height: 18px;
+  border-radius: 9px;
+  transform-origin: 0 50%;
+}
+.s2-appt.t0 {
+  background: linear-gradient(90deg, #40ce9b, #2fb886);
+}
+.s2-appt.t1 {
+  background: rgba(166, 235, 208, 0.75);
+}
+.s2-appt.t2 {
+  background: rgba(64, 206, 155, 0.35);
+  border: 1.5px solid rgba(64, 206, 155, 0.7);
+  box-sizing: border-box;
+}
+.s2-day {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--grey);
+}
+.s2-shadow {
+  border-radius: 22px;
+  background: #000;
+  filter: blur(14px);
+}
+.s2-phone {
+  box-sizing: border-box;
+  border-radius: 44px;
+  padding: 10px;
+  background: linear-gradient(160deg, #26342f 0%, #0e1512 60%);
+  border: 2px solid rgba(166, 235, 208, 0.3);
+}
+.s2-phone .screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(255, 255, 255, 0) 35%), #020403;
+}
+.s2-phone .island {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 74px;
+  height: 22px;
+  margin-left: -37px;
+  border-radius: 11px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.s2-phone .btn.a {
+  left: -6px;
+  top: 110px;
+  height: 44px;
+}
+.s2-phone .btn.b {
+  left: -6px;
+  top: 170px;
+  height: 64px;
+}
+.s2-phone .btn.c {
+  right: -6px;
+  top: 150px;
+  height: 84px;
+}
+.s2-phone-shadow {
+  border-radius: 44px;
+  background: #000;
+  filter: blur(30px);
+}
+.s2-waves svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #c9d4cf;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.s2-title {
+  text-align: center;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* ─── Scène 3 : ce qui casse ─── */
+.s3-line {
+  white-space: nowrap;
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--grey);
+}
+.s3-line.strong {
+  font-weight: 800;
+  color: var(--white);
+}
+.s3-shadow {
+  border-radius: 22px;
+  background: #000;
+  filter: blur(16px);
+}
+
+/* ─── Scène 5 : le produit ─── */
+.s5-window {
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #141e1a 0%, #0e1512 100%);
+  border: 1.5px solid rgba(166, 235, 208, 0.12);
+  box-shadow: inset 0 1px 0 rgba(242, 246, 244, 0.05);
+}
+.s5-shadow {
+  background: #000;
+  border-radius: 40px;
+  filter: blur(50px);
+}
+.s5-shadow.small {
+  border-radius: 26px;
+  filter: blur(28px);
+}
+.s5-shadow.row {
+  border-radius: 24px;
+  filter: blur(20px);
+}
+.s5-dot {
+  border-radius: 50%;
+  background: #2c3a34;
+}
+.s5-wtitle {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--grey);
+}
+.s5-divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(166, 235, 208, 0.1);
+  stroke-width: 1.5;
+}
+.s5-kpi {
+  box-sizing: border-box;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #19241f 0%, #131c18 100%);
+  border: 1.5px solid rgba(166, 235, 208, 0.1);
+}
+.s5-num {
+  display: flex;
+  align-items: flex-start;
+  white-space: nowrap;
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.dcol {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.dstrip {
+  display: flex;
+  flex-direction: column;
+}
+.dstrip i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+  text-align: center;
+}
+.dsp {
+  display: inline-block;
+  width: 0.2em;
+}
+.dsym {
+  display: inline-block;
+  margin-left: 0.06em;
+  color: var(--green-light);
+}
+.s5-kpi-label {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--grey);
+}
+.s5-section {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+  white-space: nowrap;
+}
+.s5-row {
+  box-sizing: border-box;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #17211d 0%, #121a16 100%);
+  border: 1.5px solid rgba(166, 235, 208, 0.07);
+}
+.s5-avatar {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(64, 206, 155, 0.1);
+  border: 1.5px solid rgba(64, 206, 155, 0.3);
+}
+.s5-avatar svg {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--green-light);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.s5-name {
+  white-space: nowrap;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.s5-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--green);
+  fill-rule: evenodd;
+}
+.s5-detail {
+  white-space: nowrap;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--grey);
+}
+.s5-tag {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 700;
+}
+.s5-tag.new {
+  background: rgba(64, 206, 155, 0.14);
+  border: 1.5px solid rgba(64, 206, 155, 0.35);
+  color: var(--green);
+}
+.s5-tag.sent {
+  background: rgba(166, 235, 208, 0.08);
+  border: 1.5px solid rgba(166, 235, 208, 0.25);
+  color: var(--green-light);
+}
+.s5-tag.rdv {
+  background: var(--green);
+  color: var(--bg);
+}
+.s5-tag.relance {
+  background: transparent;
+  border: 1.5px dashed rgba(125, 143, 135, 0.7);
+  color: #b9c7c1;
+}
+.dunit {
+  display: inline-block;
+  margin-left: 0.18em;
+  font-size: 0.5em;
+  line-height: 2;
+  color: var(--green-light);
+}
+.s5-demo {
+  white-space: nowrap;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1;
+  color: #a3b4ad;
+}
+
+/* ─── Scène 6 : l'exclusivité ─── */
+.s6-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s6-map path {
+  stroke: currentColor;
+}
+.s6-mapcore .outline {
+  stroke: var(--green-light);
+  stroke-width: 3.5;
+}
+.s6-mapcore .inner {
+  stroke: rgba(125, 143, 135, 0.55);
+  stroke-width: 2;
+}
+.s6-mapcore .paris {
+  stroke: var(--green-light);
+  stroke-width: 2.5;
+}
+.glow .s6-map .outline {
+  stroke-width: 7;
+}
+.glow .s6-map .inner {
+  stroke-width: 3;
+  opacity: 0.35;
+}
+.s6-label {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.s6-pin {
+  color: var(--grey);
+}
+.s6-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+  fill-rule: evenodd;
+  stroke: rgba(10, 15, 13, 0.9);
+  stroke-width: 1.2;
+}
+.s6-ring {
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--green);
+}
+.s6-title {
+  text-align: center;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* ─── Scène 7 : la signature ─── */
+.s7-bg {
+  background: radial-gradient(ellipse 85% 62% at 50% 46%, #11523b 0%, #0b3c2b 46%, #062218 100%);
+}
+.s7-blob {
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.s7-blob.b0 {
+  background: radial-gradient(closest-side, rgba(64, 206, 155, 0.18) 0%, rgba(64, 206, 155, 0) 100%);
+}
+.s7-blob.b1 {
+  background: radial-gradient(closest-side, rgba(64, 206, 155, 0.13) 0%, rgba(64, 206, 155, 0) 100%);
+}
+.s7-blob.b2 {
+  background: radial-gradient(closest-side, rgba(166, 235, 208, 0.1) 0%, rgba(166, 235, 208, 0) 100%);
+}
+.s7-mark {
+  white-space: nowrap;
+  text-align: center;
+  font-size: 150px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--white);
+}
+.s7-mark .ai {
+  color: var(--green-light);
+}
+.glow .s7-mark .ai {
+  color: inherit;
+}
+.s7-tagline {
+  text-align: center;
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: rgba(242, 246, 244, 0.85);
+}
+
+/* ─── Scène 2 : le téléphone ─── */
+.s2-phone.big {
+  border-radius: 56px;
+  padding: 12px;
+}
+.s2-phone.big .screen {
+  border-radius: 45px;
+}
+.s2-phone.big .island {
+  top: 18px;
+  width: 100px;
+  height: 30px;
+  margin-left: -50px;
+  border-radius: 15px;
+}
+.s2-pill {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: rgba(30, 40, 36, 0.94);
+  border: 1.5px solid rgba(166, 235, 208, 0.1);
+}
+.s2-pill .ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #26312d;
+}
+.s2-pill .ico svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--grey);
+}
+.s2-pill .txt {
+  white-space: nowrap;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}

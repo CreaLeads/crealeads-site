@@ -1,0 +1,20 @@
+{
+  "name": "crealeads-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vidéo de présentation CreaLeads.ai — rendu HTML/CSS/JS + Playwright + ffmpeg",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "render": "node tools/render.mjs",
+    "still": "node tools/still.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/outfit": "^5.2.8",
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.56.1",
+    "sharp": "^0.34.5"
+  }
+}
