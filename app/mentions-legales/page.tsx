@@ -13,7 +13,7 @@ export default function MentionsLegalesPage() {
     <LegalPage
       kicker="Informations légales"
       title="Mentions légales"
-      updated="16 octobre 2026"
+      updated="24 novembre 2026"
       sections={[
         {
           h: "Éditeur du site",
@@ -45,13 +45,13 @@ export default function MentionsLegalesPage() {
         {
           h: "Responsabilité",
           p: [
-            "Les informations publiées sur le site sont fournies à titre indicatif. Les résultats présentés (volumes de demandes, chiffre d'affaires, rendez-vous) sont issus de campagnes réelles mais ne constituent pas une garantie de résultat : ils dépendent du métier, de la zone, du budget publicitaire et de la capacité de chaque artisan à conclure.",
+            "Les informations publiées sur le site sont fournies à titre indicatif. Les chiffres présentés (demandes traitées, prestations au catalogue, entreprises équipées, régions couvertes) décrivent l'activité réelle à la date de mise à jour ; ils ne constituent ni une promesse ni une garantie de résultat.",
           ],
         },
         {
           h: "Données personnelles",
           p: [
-            "Le traitement des données personnelles collectées sur le site est détaillé dans notre politique de confidentialité, accessible depuis le pied de page.",
+            "Le traitement des données personnelles collectées sur le site est détaillé dans notre politique de confidentialité, accessible depuis le pied de page (/politique-de-confidentialite).",
           ],
         },
         {

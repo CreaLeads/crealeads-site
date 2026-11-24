@@ -5,7 +5,7 @@ import { LEGAL, CONTACT } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Politique de confidentialité",
   description: "Comment CreaLeads collecte, utilise et protège vos données personnelles, et comment exercer vos droits (RGPD).",
-  path: "/privacy",
+  path: "/politique-de-confidentialite",
 });
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalPage
       kicker="RGPD"
       title="Politique de confidentialité"
-      updated="16 octobre 2026"
+      updated="24 novembre 2026"
       sections={[
         {
           h: "Responsable du traitement",
@@ -23,18 +23,17 @@ export default function PrivacyPage() {
           h: "Données collectées et finalités",
           p: [
             [
-              "Formulaire de contact et assistant de discussion : nom, e-mail, téléphone, message — pour répondre à votre demande et vous recontacter (base légale : mesures précontractuelles à votre demande).",
-              "Prise de rendez-vous (Cal.com) : nom, e-mail, créneau choisi — pour organiser l'appel découverte.",
-              "Formulaire d'onboarding client : informations sur votre entreprise, vos zones et vos visuels — pour exécuter le contrat d'abonnement (base légale : exécution du contrat).",
-              "Mesure d'audience (Vercel Analytics) : statistiques de visite agrégées et anonymes, sans cookie publicitaire.",
+              "Questionnaire de l'accueil : prénom, entreprise (facultatif), téléphone, et vos trois réponses (métier, zone de déplacement, capacité mensuelle). Avec la demande sont aussi enregistrés le navigateur utilisé et la page d'origine. Finalité : vous rappeler pour l'audit et préparer cet appel (base légale : mesures précontractuelles prises à votre demande).",
+              "Formulaire d'onboarding client : informations sur votre entreprise, vos zones et vos visuels, pour exécuter le contrat (base légale : exécution du contrat).",
+              "Mesure d'audience (Vercel Analytics) : statistiques de visite agrégées et anonymes, y compris le passage des étapes du questionnaire, sans cookie publicitaire.",
             ],
-            "Nous ne vendons ni ne louons vos données. Elles ne sont jamais utilisées à d'autres fins que celles listées ci-dessus.",
+            "Nous ne vendons ni ne louons vos données. Elles ne servent à rien d'autre qu'aux finalités ci-dessus. Remplir le questionnaire ne déclenche aucun appel automatique.",
           ],
         },
         {
           h: "Destinataires et sous-traitants",
           p: [
-            "Vos données sont traitées par l'éditeur et par des sous-traitants techniques qui agissent sur instruction : Vercel (hébergement), Supabase (base de données et stockage), Make (automatisation des formulaires), Resend (envoi d'e-mails), Cal.com (prise de rendez-vous). Certains de ces prestataires peuvent héberger des données hors de l'Union européenne ; les transferts sont encadrés par les clauses contractuelles types de la Commission européenne.",
+            "Vos données sont traitées par l'éditeur et par des sous-traitants techniques qui agissent sur instruction : Vercel (hébergement et mesure d'audience), Supabase (base de données et stockage), Resend (envoi des e-mails de notification). Certains de ces prestataires peuvent héberger des données hors de l'Union européenne ; ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne.",
           ],
         },
         {
@@ -55,9 +54,7 @@ export default function PrivacyPage() {
         },
         {
           h: "Cookies",
-          p: [
-            "Le site n'utilise pas de cookie publicitaire. Seuls des éléments techniques nécessaires au fonctionnement (par exemple la mémorisation de l'écran d'accueil pendant la session) sont stockés dans votre navigateur.",
-          ],
+          p: ["Le site n'utilise aucun cookie publicitaire ni de traçage. La mesure d'audience fonctionne sans cookie."],
         },
       ]}
     />

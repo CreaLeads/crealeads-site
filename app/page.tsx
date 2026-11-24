@@ -1,50 +1,51 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Clients from "@/components/Clients";
-import AdToChantier from "@/components/AdToChantier";
-import Platform from "@/components/Platform";
-import ProductPreview from "@/components/ProductPreview";
-import CaseStudy from "@/components/CaseStudy";
-import Testimonials from "@/components/Testimonials";
-import MetiersGrid from "@/components/MetiersGrid";
-import OffersOverview from "@/components/OffersOverview";
-import Founder from "@/components/Founder";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
+import Header from "@/components/home/Header";
+import Hero from "@/components/home/Hero";
+import QuestionnaireSection from "@/components/home/QuestionnaireSection";
+import Story from "@/components/home/Story";
+import Platform from "@/components/home/Platform";
+import Proof from "@/components/home/Proof";
+import Process from "@/components/home/Process";
+import Honesty from "@/components/home/Honesty";
+import Pricing from "@/components/home/Pricing";
+import Faq, { FAQS } from "@/components/home/Faq";
+import FinalCta from "@/components/home/FinalCta";
 import Footer from "@/components/Footer";
+import StickyBand from "@/components/home/StickyBand";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "CreaLeads — Trouver des clients et des chantiers quand on est artisan du bâtiment",
+  title: "CreaLeads.ai — Plateforme d'acquisition pour les métiers du bâtiment",
   description:
-    "CreaLeads trouve des clients aux artisans du bâtiment : publicité Facebook et Instagram ciblée sur votre zone, 50 à 100 demandes de devis qualifiées par mois et suivi jusqu'au chantier signé. 497 €/mois, sans engagement.",
+    "Campagnes Meta montées sur votre zone et votre métier, puis une plateforme qui trie, chiffre et relance chaque demande jusqu'au devis envoyé. Construite et utilisée d'abord par Surface Béton, entreprise de résine en Île-de-France.",
   path: "/",
-  ogTitle: "CreaLeads — Des chantiers en plus chaque mois, pour les artisans du bâtiment",
+  ogTitle: "CreaLeads.ai — Générer la demande, c'est la moitié du travail",
 });
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-canvas">
-      <Navbar />
-      {/* 1. Promesse + preuve */}
-      <Hero />
-      <Clients />
-      {/* 2. Le problème que l'on résout */}
-      <AdToChantier />
-      {/* 3. Le produit */}
-      <Platform />
-      <ProductPreview />
-      {/* 4. Les résultats */}
-      <CaseStudy />
-      <Testimonials />
-      {/* 5. Pour qui, combien, qui */}
-      <MetiersGrid />
-      <OffersOverview />
-      <Founder />
-      {/* 6. Lever les doutes, passer à l'action */}
-      <FAQ />
-      <Contact />
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <QuestionnaireSection />
+        <Story />
+        <Platform />
+        <Proof />
+        <Process />
+        <Honesty />
+        <Pricing />
+        <Faq />
+        <FinalCta />
+      </main>
       <Footer />
-    </main>
+      <StickyBand />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+    </>
   );
 }

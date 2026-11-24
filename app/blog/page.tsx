@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Header from "@/components/home/Header";
 import Footer from "@/components/Footer";
 import { allArticles } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
+export const metadata = pageMeta({
   title: "Blog : trouver des clients quand on est artisan du bâtiment",
   description:
-    "Conseils concrets pour trouver des clients et des chantiers quand on est artisan du bâtiment : publicité Facebook et Instagram, leads qualifiés, plateformes de mise en relation, référencement local.",
+    "Publicité Facebook et Instagram, demandes qualifiées, suivi des devis : des conseils concrets pour les entreprises du bâtiment, par le dirigeant de Surface Béton.",
   path: "/blog",
 });
 
@@ -20,73 +20,47 @@ function frDate(iso: string) {
 
 export default function BlogIndex() {
   const articles = allArticles();
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Blog CreaLeads",
-    description: "Acquisition de clients et génération de leads pour les artisans du bâtiment.",
-    url: "https://www.crealeads.fr/blog",
+    name: "Blog CreaLeads.ai",
+    url: `${SITE_URL}/blog`,
     blogPost: articles.map((a) => ({
       "@type": "BlogPosting",
       headline: a.title,
       description: a.description,
       datePublished: a.date,
-      url: `https://www.crealeads.fr/blog/${a.slug}`,
+      url: `${SITE_URL}/blog/${a.slug}`,
     })),
   };
 
   return (
-    <main className="min-h-screen bg-canvas">
-      <Navbar />
-
-      <section className="pt-28 pb-8 sm:pt-36 sm:pb-10 lg:pt-40">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="text-xs sm:text-sm font-semibold text-emerald-dark uppercase tracking-wider mb-3 sm:mb-4">
-            Le blog
-          </div>
-          <h1 className="font-display text-display-lg mb-4 sm:mb-6 max-w-3xl">
-            Trouver des clients quand on est artisan.
-          </h1>
-          <p className="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-            Acquisition, leads qualifiés, publicité Meta, référencement local : nos conseils concrets pour remplir votre agenda, en Île-de-France comme ailleurs.
+    <>
+      <Header />
+      <main className="pad">
+        <div className="wrap">
+          <p className="kicker text-resin">Le blog</p>
+          <h1 className="t-h max-w-[18ch] text-h1">Trouver des clients quand on est artisan.</h1>
+          <p className="mt-5 max-w-[62ch] text-lead text-steel">
+            Publicité Meta, demandes, devis et relances : ce que j&apos;ai appris en faisant tourner les campagnes de Surface Béton.
           </p>
-        </div>
-      </section>
-
-      <section className="pb-16 sm:pb-24 lg:pb-28">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="mt-10 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
             {articles.map((a) => (
-              <Link
-                key={a.slug}
-                href={`/blog/${a.slug}`}
-                className="card-hover flex flex-col rounded-[20px] border border-stroke bg-surface shadow-ds-sm p-5 sm:p-7"
-              >
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  {a.geo ? (
-                    <span className="inline-flex items-center gap-1 rounded-pill bg-brand-50 text-brand-700 px-2.5 py-0.5 text-[11px] font-semibold">
-                      📍 {a.geo}
-                    </span>
-                  ) : null}
-                  <span className="text-[11px] text-faint">{frDate(a.date)} · {a.readingTime}</span>
-                </div>
-                <h2 className="font-sans font-semibold tracking-tight text-lg sm:text-xl leading-snug mb-2">{a.title}</h2>
-                <p className="text-sm text-muted leading-relaxed flex-grow">{a.excerpt}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-dark">
-                  Lire l&apos;article
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+              <Link key={a.slug} href={`/blog/${a.slug}`} className="flex flex-col bg-ink2 p-6 no-underline hover:bg-ink3 sm:p-7">
+                <span className="mb-3 text-[12.5px] text-steel2">
+                  {a.geo ? `${a.geo} — ` : ""}
+                  {frDate(a.date)}, {a.readingTime}
                 </span>
+                <h2 className="t-h mb-2 text-h3">{a.title}</h2>
+                <span className="flex-grow text-[15px] leading-relaxed text-steel">{a.excerpt}</span>
+                <span className="mt-4 text-sm font-semibold text-resin">Lire l&apos;article</span>
               </Link>
             ))}
           </div>
         </div>
-      </section>
-
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </main>
       <Footer />
-    </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </>
   );
 }

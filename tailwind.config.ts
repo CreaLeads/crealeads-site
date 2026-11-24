@@ -10,8 +10,26 @@ const config: Config = {
     extend: {
       colors: {
         // ─── Cœur, recalé sur la charte du dashboard CreaLeads ───
-        bg: "#f7f8f7", // fond d'app (dashboard: --color-background)
-        ink: "#0f1a16", // texte (dashboard: --color-foreground)
+        // ─── Charte CreaLeads.ai (refonte novembre 2026) ───
+        // Base pétrole sombre, une seule couleur vivante : le vert résine.
+        ink: "#0D1517", // fond de page
+        ink2: "#121D1F", // surface surélevée
+        ink3: "#182628", // carte
+        line: "#26383A", // filets
+        line2: "#32484A", // bordures marquées
+        steel: "#8DA09F", // texte secondaire
+        steel2: "#6D807F", // texte tertiaire
+        chalk: "#E9EEEB", // texte principal sur sombre
+        paper: "#EDF1EE", // fond des sections claires
+        paper2: "#E0E6E2",
+        paperline: "#C8D2CD", // filets sur clair
+        paperink: "#0D1517",
+        papermuted: "#4B5A57", // texte secondaire sur clair
+        resin: "#00C896", // accent : CTA, chiffres, états actifs
+        resin2: "#00A87C", // accent sur fond clair
+
+        // ─── Ancienne charte (utilisée par la page /onboarding) ───
+        bg: "#f7f8f7",
         emerald: "#40ce9b", // accent marque (dashboard: brand-400)
         "emerald-dark": "#17936b", // brand-600 — vert texte lisible
         "emerald-light": "#6fddb5", // brand-300 — hover clair
@@ -57,10 +75,15 @@ const config: Config = {
         "ds-md": "0 2px 8px rgba(15, 26, 22, 0.06), 0 1px 2px rgba(15, 26, 22, 0.04)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        sans: ["var(--font-archivo)", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["var(--font-archivo)", "Helvetica Neue", "Arial", "sans-serif"],
       },
       fontSize: {
+        // Titres de la charte CreaLeads.ai (poids 780, largeur 112 % via .t-h)
+        h1: ["clamp(33px, 5.6vw, 61px)", { lineHeight: "1.03", letterSpacing: "-0.022em" }],
+        h2: ["clamp(27px, 3.9vw, 42px)", { lineHeight: "1.03", letterSpacing: "-0.022em" }],
+        h3: ["clamp(18px, 2vw, 21px)", { lineHeight: "1.18", letterSpacing: "-0.012em" }],
+        lead: ["clamp(16px, 1.6vw, 18.5px)", { lineHeight: "1.58" }],
         // Tailles RÉDUITES pour un rendu plus pro et équilibré
         "display-xl": ["clamp(2.25rem, 5.5vw, 4.5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em", fontWeight: "800" }],
         "display-lg": ["clamp(2rem, 4.5vw, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.025em", fontWeight: "800" }],

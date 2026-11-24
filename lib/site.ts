@@ -1,14 +1,17 @@
-// Constantes partagées du site. Le domaine canonique est la version www :
-// c'est celle que sert Vercel (crealeads.fr redirige vers www.crealeads.fr).
+// Constantes partagées du site. La marque affichée est « CreaLeads.ai », mais
+// le domaine servi reste www.crealeads.fr tant que crealeads.ai n'est pas
+// rattaché (crealeads.fr redirige vers www.crealeads.fr).
 export const SITE_URL = "https://www.crealeads.fr";
-export const CAL_URL = "https://cal.eu/enzo-crealeads/20min";
-export const DASHBOARD_URL = "https://dashboard.crealeads.fr";
+export const BRAND = "CreaLeads.ai";
 
 export const CONTACT = {
   email: "contact.crealeads@gmail.com",
   phone: "+33663675254",
   phoneDisplay: "06 63 67 52 54",
 };
+
+// Abonnement mensuel affiché dans la section Prix
+export const PRICE_MONTHLY = "550 €";
 
 // Informations légales (entreprise individuelle)
 export const LEGAL = {
@@ -24,9 +27,7 @@ export const LEGAL = {
 
 export const AUTHOR = {
   name: "Enzo Wagner",
-  role: "Fondateur de CreaLeads",
-  bio: "Fils d'artisan, Enzo a fondé CreaLeads pour donner aux artisans du bâtiment un système d'acquisition qui tourne pendant qu'ils sont sur le chantier : publicité Meta, qualification des demandes et suivi jusqu'au chantier signé.",
+  role: "Dirigeant de Surface Béton, fondateur de CreaLeads",
+  bio: "Enzo dirige Surface Béton, une entreprise de résine et de béton ciré en Île-de-France. Il a construit CreaLeads pour sa propre entreprise : les demandes arrivent dans la plateforme, sont triées, chiffrées et relancées. Il l'ouvre aujourd'hui à d'autres entreprises du bâtiment.",
   url: "https://www.linkedin.com/in/enzo-wagner",
 };
-
-export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
