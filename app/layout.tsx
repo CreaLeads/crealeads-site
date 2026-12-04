@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import ChatWidget from "@/components/ChatWidget";
 import "./globals.css";
 import { SITE_URL, CONTACT, LEGAL, AUTHOR } from "@/lib/site";
 import { OG_IMAGE } from "@/lib/seo";
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s — CreaLeads",
   },
   description:
-    "CreaLeads trouve des clients aux artisans du bâtiment : publicité Facebook et Instagram ciblée sur votre zone, demandes de devis qualifiées et suivi jusqu'au chantier signé dans un tableau de bord. 497 €/mois, sans engagement.",
+    "Des demandes de chantier pour les applicateurs de résine de sol en Île-de-France : 15 demandes qualifiées par mois garanties, sinon le mois suivant est offert. 1 000 €/mois.",
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: "CreaLeads",
   publisher: "CreaLeads",
@@ -89,7 +88,6 @@ const jsonLd = {
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-192.png`, width: 192, height: 192 },
       image: `${SITE_URL}/og-image.jpg`,
       email: CONTACT.email,
-      telephone: CONTACT.phone,
       taxID: LEGAL.siren.replace(/ /g, ""),
       vatID: LEGAL.vat,
       address: {
@@ -116,19 +114,11 @@ const jsonLd = {
           {
             "@type": "Offer",
             name: "Abonnement CreaLeads",
-            price: "497",
+            price: "1000",
             priceCurrency: "EUR",
             description:
-              "Système d'acquisition complet : campagnes Meta ciblées sur votre zone et votre métier, visuels renouvelés, qualification automatique des demandes 24h/24, tableau de bord et bilan hebdomadaire. Sans frais de mise en place, sans engagement. Budget publicitaire à part, versé directement à Meta.",
-            url: `${SITE_URL}/offres`,
-          },
-          {
-            "@type": "Offer",
-            name: "Site vitrine professionnel",
-            price: "490",
-            priceCurrency: "EUR",
-            description: "Site vitrine professionnel livré clé en main. Paiement unique.",
-            url: `${SITE_URL}/offres`,
+              "Campagnes Facebook et Instagram pour applicateurs de résine de sol en Île-de-France, filtrage des demandes et tableau de bord. 15 demandes qualifiées par mois garanties. Engagement 3 mois, sans frais de mise en route. Budget publicitaire à part, versé directement à Meta.",
+            url: SITE_URL,
           },
         ],
       },
@@ -145,7 +135,6 @@ export default function RootLayout({
     <html lang="fr" className={`${inter.variable} ${outfit.variable}`}>
       <body>
         {children}
-        <ChatWidget />
         <Analytics />
         <script
           type="application/ld+json"
