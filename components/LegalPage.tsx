@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import Header from "@/components/v3/Header";
 import Footer from "@/components/Footer";
 
 export type LegalSection = { h: string; p: (string | string[])[] };
@@ -17,21 +17,21 @@ export default function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <main className="min-h-screen bg-canvas">
-      <Navbar />
-      <article className="pt-28 pb-16 sm:pt-36 sm:pb-24">
-        <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="text-xs sm:text-sm font-semibold text-emerald-dark uppercase tracking-wider mb-3">{kicker}</div>
-          <h1 className="font-display text-display-md mb-3">{title}</h1>
-          <p className="text-sm text-faint mb-10">Dernière mise à jour : {updated}</p>
-          <div className="rounded-[24px] border border-stroke bg-surface shadow-ds-sm p-6 sm:p-10 space-y-8">
+    <>
+      <Header />
+      <main className="section">
+        <article className="wrap max-w-[820px]">
+          <p className="kicker text-resin">{kicker}</p>
+          <h1 className="t-h text-h2">{title}</h1>
+          <p className="mt-3 text-sm text-steel2">Dernière mise à jour : {updated}</p>
+          <div className="mt-10 grid gap-9">
             {sections.map((s) => (
               <section key={s.h}>
-                <h2 className="font-sans font-semibold tracking-tight text-lg sm:text-xl mb-3">{s.h}</h2>
-                <div className="space-y-3 text-[15px] text-ink/80 leading-relaxed">
+                <h2 className="t-h mb-3 text-h3">{s.h}</h2>
+                <div className="grid gap-3 text-[15.5px] leading-relaxed text-steel">
                   {s.p.map((para, i) =>
                     Array.isArray(para) ? (
-                      <ul key={i} className="list-disc pl-5 space-y-1.5">
+                      <ul key={i} className="m-0 grid list-disc gap-1.5 pl-5">
                         {para.map((li) => (
                           <li key={li}>{li}</li>
                         ))}
@@ -44,9 +44,9 @@ export default function LegalPage({
               </section>
             ))}
           </div>
-        </div>
-      </article>
+        </article>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

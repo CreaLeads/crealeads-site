@@ -1,10 +1,11 @@
 import LegalPage from "@/components/LegalPage";
 import { pageMeta } from "@/lib/seo";
 import { LEGAL, CONTACT } from "@/lib/site";
+import { OFFRE, DEMANDE_QUALIFIEE, euros } from "@/lib/offre";
 
 export const metadata = pageMeta({
   title: "Conditions générales de vente",
-  description: "Conditions générales de vente de l'abonnement CreaLeads et des prestations ponctuelles pour les artisans du bâtiment.",
+  description: "Conditions générales de vente de CreaLeads : abonnement mensuel, engagement, garantie de demandes qualifiées et budget publicitaire.",
   path: "/cgv",
 });
 
@@ -13,71 +14,70 @@ export default function CGVPage() {
     <LegalPage
       kicker="Conditions générales de vente"
       title="Conditions générales de vente"
-      updated="16 octobre 2026"
+      updated="4 décembre 2026"
       sections={[
         {
           h: "1. Objet et champ d'application",
           p: [
-            `Les présentes conditions régissent les prestations vendues par ${LEGAL.name} (SIREN ${LEGAL.siren}, ${LEGAL.address}), ci-après « CreaLeads », à des clients professionnels, ci-après « le Client ». Toute commande implique l'acceptation des présentes conditions.`,
+            `Les présentes conditions régissent les prestations vendues par ${LEGAL.name} (SIREN ${LEGAL.siren}, ${LEGAL.address}), ci-après « CreaLeads », à des applicateurs de résine de sol exerçant en Île-de-France, ci-après « le Client ». Toute commande implique l'acceptation des présentes conditions.`,
           ],
         },
         {
-          h: "2. Prestations",
+          h: "2. Prestation",
           p: [
-            "L'abonnement CreaLeads comprend la mise en place et le pilotage d'un système d'acquisition de clients : création et gestion de campagnes publicitaires Meta (Facebook, Instagram) sur la zone et le métier du Client, création et renouvellement des visuels, qualification automatique des demandes, accès au tableau de bord et bilan périodique.",
-            "Des options mensuelles et des prestations ponctuelles (site vitrine, audit publicitaire) peuvent être ajoutées ; leur contenu et leur prix sont précisés sur le devis.",
+            "CreaLeads crée et pilote des campagnes publicitaires sur Facebook et Instagram pour le compte du Client, sur sa zone d'intervention, afin de recueillir des demandes de particuliers et de professionnels ayant un projet de sol en résine. Les demandes sont transmises au Client dans son tableau de bord CreaLeads.",
+            "Le Client rappelle les demandes, établit ses devis et réalise les travaux. Il reste seul responsable de ces étapes.",
           ],
         },
         {
-          h: "3. Prix et budget publicitaire",
+          h: "3. Prix",
           p: [
-            `Les prix sont indiqués hors taxes sur le devis accepté par le Client. ${LEGAL.vatNote}.`,
-            "Le budget publicitaire n'est pas inclus dans l'abonnement : il est réglé directement par le Client à Meta, depuis son propre compte publicitaire, dont il reste propriétaire.",
+            `L'abonnement est de ${euros(OFFRE.prixMensuel)} hors taxes par mois. ${LEGAL.vatNote}. Aucun frais de mise en route n'est facturé.`,
+            "Le budget publicitaire n'est pas inclus. Il est réglé directement par le Client à Meta, depuis son propre compte publicitaire. CreaLeads ne perçoit aucune somme sur ce budget.",
           ],
         },
         {
           h: "4. Durée et résiliation",
           p: [
-            "L'abonnement est mensuel, sans durée minimale d'engagement. Le Client peut y mettre fin à tout moment par simple e-mail adressé à " + CONTACT.email + ". La résiliation prend effet à la fin du mois en cours, qui reste dû. Aucune pénalité n'est appliquée.",
+            `L'abonnement comporte un engagement initial de ${OFFRE.engagementMois} mois. Au terme de cette période, il se poursuit de mois en mois et peut être résilié à tout moment par e-mail adressé à ${CONTACT.email}, avec effet à la fin du mois en cours.`,
           ],
         },
         {
-          h: "5. Facturation et paiement",
+          h: "5. Garantie de demandes qualifiées",
+          p: [
+            `CreaLeads garantit au Client ${OFFRE.garantieDemandesParMois} demandes qualifiées par mois d'abonnement. Si ce nombre n'est pas atteint, l'abonnement du mois suivant n'est pas facturé. Le budget publicitaire n'est pas concerné par cette garantie.`,
+            "Une demande est qualifiée lorsqu'elle remplit les quatre conditions suivantes :",
+            DEMANDE_QUALIFIEE,
+          ],
+        },
+        {
+          h: "6. Facturation et paiement",
           p: [
             "Les factures sont payables à réception. Aucun escompte n'est accordé en cas de paiement anticipé.",
             "Tout retard de paiement entraîne de plein droit des pénalités égales à trois fois le taux d'intérêt légal, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (article L441-10 du Code de commerce). CreaLeads peut suspendre les campagnes en cas d'impayé.",
           ],
         },
         {
-          h: "6. Exclusivité",
+          h: "7. Obligations du Client",
           p: [
-            "CreaLeads s'engage à ne pas accompagner simultanément un autre client exerçant le même métier sur la même zone, telle que définie au devis, pendant toute la durée de l'abonnement.",
-          ],
-        },
-        {
-          h: "7. Obligations des parties",
-          p: [
-            "CreaLeads est tenue à une obligation de moyens : le nombre de demandes, de rendez-vous et de chantiers signés dépend notamment du métier, de la zone, du budget publicitaire et du traitement des demandes par le Client. Aucun volume de chantiers n'est garanti.",
-            "Le Client s'engage à fournir des informations exactes, des visuels dont il détient les droits, et à traiter les demandes reçues dans un délai raisonnable. Il reste seul responsable des devis, des rendez-vous et de la réalisation des travaux.",
+            "Le Client fournit des informations exactes sur son activité et sa zone, maintient son compte publicitaire actif et rappelle les demandes reçues dans un délai raisonnable. CreaLeads ne garantit aucun chantier signé : la signature dépend du Client.",
           ],
         },
         {
           h: "8. Propriété",
           p: [
-            "Le compte publicitaire Meta et les données des prospects appartiennent au Client. Les visuels créés pour le Client lui sont cédés pour son usage propre pendant et après l'abonnement. La plateforme, ses outils et ses méthodes restent la propriété de CreaLeads.",
+            "Le compte publicitaire Meta et les données des demandes appartiennent au Client. Les visuels créés pour le Client lui sont cédés pour son usage propre. Le tableau de bord, ses outils et ses méthodes restent la propriété de CreaLeads.",
           ],
         },
         {
           h: "9. Données personnelles",
           p: [
-            "Dans le cadre de la gestion des demandes de prospects, CreaLeads agit en qualité de sous-traitant du Client au sens du RGPD. Les modalités sont décrites dans la politique de confidentialité.",
+            "Pour la gestion des demandes, CreaLeads agit en qualité de sous-traitant du Client au sens du RGPD. Les modalités sont décrites dans la politique de confidentialité.",
           ],
         },
         {
           h: "10. Droit applicable et litiges",
-          p: [
-            "Les présentes conditions sont soumises au droit français. À défaut de résolution amiable, tout litige relèvera de la compétence des tribunaux de Paris.",
-          ],
+          p: ["Les présentes conditions sont soumises au droit français. À défaut de résolution amiable, tout litige relèvera de la compétence des tribunaux de Paris."],
         },
       ]}
     />

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CreaLeads.ai — vidéo</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <style>
+      #dev {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 14px;
+        background: #0d1311;
+        border-top: 1px solid #1d2a25;
+        color: #a6ebd0;
+        font: 500 13px/1 ui-monospace, monospace;
+      }
+      #dev[hidden] {
+        display: none;
+      }
+      #dev input[type='range'] {
+        flex: 1;
+        accent-color: #40ce9b;
+      }
+      #dev button {
+        background: #1d2a25;
+        color: #f2f6f4;
+        border: 0;
+        border-radius: 6px;
+        padding: 7px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+      #dev .t {
+        width: 150px;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="frame"><div id="stage"></div></div>
+    <div id="dev" hidden>
+      <button id="play">▶︎</button>
+      <input id="scrub" type="range" step="0.25" />
+      <span class="t" id="time"></span>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

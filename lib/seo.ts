@@ -5,7 +5,7 @@ export const OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "CreaLeads — Acquisition de clients pour artisans du bâtiment",
+  alt: "CreaLeads.ai — plateforme d’acquisition pour les métiers du bâtiment",
 };
 
 // Next fusionne les métadonnées de façon superficielle : un `openGraph` défini
@@ -39,7 +39,7 @@ export function pageMeta({
       title: ogTitle ?? title,
       description,
       url,
-      siteName: "CreaLeads",
+      siteName: "CreaLeads.ai",
       locale: "fr_FR",
       type,
       images: [OG_IMAGE],
