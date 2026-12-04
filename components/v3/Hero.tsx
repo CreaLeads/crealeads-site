@@ -1,5 +1,6 @@
 import HeroVideo from "@/components/v3/HeroVideo";
-import { CAL_URL, PREUVE, euros } from "@/lib/offre";
+import CalButton from "@/components/v3/CalButton";
+import { PREUVE, euros } from "@/lib/offre";
 
 export default function Hero() {
   return (
@@ -7,7 +8,7 @@ export default function Hero() {
       {/* Halo et sol en résine polie, décoratifs */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_76%_38%,rgba(47,224,168,0.18),transparent_70%),radial-gradient(40%_30%_at_15%_105%,rgba(47,224,168,0.08),transparent_70%)]" />
       <div aria-hidden="true" className="resin-floor -bottom-[300px] hidden min-[900px]:block" />
-      <div aria-hidden="true" className="resin-sheen bottom-[150px] left-[44%] hidden w-[620px] min-[900px]:block" />
+      <div aria-hidden="true" className="resin-sheen bottom-[56px] left-[50%] hidden w-[560px] min-[900px]:block" />
 
       <div className="relative grid min-[900px]:wrap min-[900px]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] min-[900px]:items-center min-[900px]:gap-12 min-[900px]:pb-20 min-[900px]:pt-12">
         {/* Vidéo : pleine largeur en haut sur mobile, dans un téléphone sur ordinateur */}
@@ -29,9 +30,7 @@ export default function Hero() {
             On trouve les gens qui ont un projet de sol en résine près de chez vous. Vous n&apos;avez plus qu&apos;à rappeler et signer.
           </p>
           <div className="flex flex-col gap-3 min-[520px]:flex-row">
-            <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-p">
-              Réserver 20 min
-            </a>
+            <CalButton className="btn btn-p">Réserver 20 min</CalButton>
             <a href="#rappel" className="btn btn-g">
               Être rappelé
             </a>

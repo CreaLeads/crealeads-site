@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_URL, CONTACT, LEGAL, AUTHOR } from "@/lib/site";
 import { OFFRE, TELEPHONE_LIEN } from "@/lib/offre";
 import { OG_IMAGE } from "@/lib/seo";
 
-// Archivo variable avec l'axe de largeur (titres larges), JetBrains Mono pour les chiffres
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["700"], variable: "--font-mono", display: "swap" });
+// Archivo variable, réduite aux caractères français et aux plages utilisées
+// (graisse 400–800, largeur 100–125 %) : 48 Ko au lieu de 90. Licence OFL.
+// JetBrains Mono pour les chiffres, non préchargée (hors du premier écran mobile).
+const archivo = localFont({
+  src: "./fonts/archivo-var-fr.woff2",
+  variable: "--font-archivo",
+  display: "swap",
+  weight: "400 800",
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
+  adjustFontFallback: "Arial",
+});
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["700"], variable: "--font-mono", display: "swap", preload: false });
 
 export const viewport: Viewport = {
   themeColor: "#0A1110",

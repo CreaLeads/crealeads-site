@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { envoyerConversion } from "@/lib/meta-capi";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Demande de rappel depuis la page d'accueil → table site_leads (dashboard CreaLeads).
 // Route et validation reprises de la PR #3 (branche refonte-offre-resine-1000).
+// Ajout : conversion Meta « Lead » après consentement.
 const s = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
@@ -38,5 +40,10 @@ export async function POST(req: Request) {
     referer: s(req.headers.get("referer"), 300) || null,
   });
   if (error) return NextResponse.json({ ok: false, erreur: "Envoi impossible" }, { status: 500 });
+
+  // Conversion « Lead » vers Meta, seulement si le visiteur a accepté la mesure
+  if (b.consentement === true && typeof b.eventId === "string") {
+    await envoyerConversion(req, { evenement: "Lead", eventId: b.eventId.slice(0, 80), telephone });
+  }
   return NextResponse.json({ ok: true });
 }

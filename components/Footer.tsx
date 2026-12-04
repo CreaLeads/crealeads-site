@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GererCookies } from "@/components/v3/Consentement";
 
 export default function Footer() {
   const liens = [
@@ -21,6 +22,7 @@ export default function Footer() {
               {l.label}
             </Link>
           ))}
+          <GererCookies />
         </nav>
       </div>
     </footer>

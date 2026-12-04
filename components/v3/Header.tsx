@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CAL_URL } from "@/lib/offre";
+import CalButton from "@/components/v3/CalButton";
 
 const NAV = [
   { href: "/#preuve", label: "La preuve" },
@@ -22,9 +22,7 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-p ml-auto !min-h-[44px] whitespace-nowrap !px-4 !text-[14.5px] min-[900px]:ml-0 min-[900px]:!px-5 min-[900px]:!text-[15px]">
-          Réserver 20 min
-        </a>
+        <CalButton className="btn btn-p ml-auto !min-h-[44px] whitespace-nowrap !px-4 !text-[14.5px] min-[900px]:ml-0 min-[900px]:!px-5 min-[900px]:!text-[15px]">Réserver 20 min</CalButton>
         {/* Menu mobile sans JavaScript */}
         <details className="relative min-[900px]:hidden">
           <summary

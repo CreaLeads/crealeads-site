@@ -7,6 +7,7 @@ import PourQui from "@/components/v3/PourQui";
 import Faq, { FAQS } from "@/components/v3/Faq";
 import Rappel from "@/components/v3/Rappel";
 import Motion from "@/components/v3/Motion";
+import Consentement from "@/components/v3/Consentement";
 import Footer from "@/components/Footer";
 import { pageMeta } from "@/lib/seo";
 
@@ -41,6 +42,7 @@ export default function Home() {
       </main>
       <Footer />
       <Motion />
+      <Consentement />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </>
   );

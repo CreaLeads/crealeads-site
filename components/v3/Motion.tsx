@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { apresChargement } from "@/lib/apres-chargement";
 
 // Moteur d'animation de la page : défilement doux (Lenis), apparitions au scroll,
 // reflet de résine lié au scroll, section épinglée, lumière des boutons.
-// GSAP et Lenis sont chargés après l'affichage, et rien ne tourne si
-// l'utilisateur a demandé moins de mouvement.
+// GSAP et Lenis sont chargés une fois la page chargée (ou dès la première
+// interaction), hors du chemin critique, et rien ne tourne si l'utilisateur a
+// demandé moins de mouvement.
 export default function Motion() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,12 +30,16 @@ export default function Motion() {
     let cleanup = () => {};
     let cancelled = false;
 
-    (async () => {
-      const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-        import("lenis"),
-      ]);
+    const demarrer = async () => {
+      let libs;
+      try {
+        libs = await Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis")]);
+      } catch {
+        // Chargement impossible : on montre tout, sans animation
+        document.documentElement.classList.remove("motion");
+        return;
+      }
+      const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = libs;
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
 
@@ -93,10 +99,12 @@ export default function Motion() {
         lenis.destroy();
         document.removeEventListener("click", onClick);
       };
-    })();
+    };
+    const annuler = apresChargement(demarrer, { delaiMax: 2000, attente: 800 });
 
     return () => {
       cancelled = true;
+      annuler();
       cleanup();
       window.removeEventListener("pointermove", onMove);
     };

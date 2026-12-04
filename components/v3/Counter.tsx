@@ -44,7 +44,11 @@ export default function Counter({ value, decimals = 0, suffix = "", duration = 1
   }, [value, duration]);
 
   return (
-    <span ref={ref} aria-label={`${fmt(value, decimals)}${suffix}`}>
+    <span ref={ref}>
+      <span className="sr-only">
+        {fmt(value, decimals)}
+        {suffix}
+      </span>
       <span aria-hidden="true">
         {fmt(shown, decimals)}
         {suffix}

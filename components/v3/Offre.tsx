@@ -1,4 +1,5 @@
-import { CAL_URL, DEMANDE_QUALIFIEE, OFFRE, euros } from "@/lib/offre";
+import CalButton from "@/components/v3/CalButton";
+import { DEMANDE_QUALIFIEE, OFFRE, euros } from "@/lib/offre";
 
 export default function Offre() {
   return (
@@ -26,7 +27,7 @@ export default function Offre() {
               <li className="flex gap-3"><Coche />Le budget publicitaire est en plus, payé directement à Meta depuis votre compte.</li>
             </ul>
             <div className="mt-auto flex flex-col gap-3 pt-10 min-[520px]:flex-row">
-              <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-p">Réserver 20 min</a>
+              <CalButton className="btn btn-p">Réserver 20 min</CalButton>
               <a href="#rappel" className="btn btn-g">Être rappelé</a>
             </div>
           </div>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CAL_URL, TELEPHONE, TELEPHONE_LIEN } from "@/lib/offre";
+import { TELEPHONE, TELEPHONE_LIEN } from "@/lib/offre";
+import { consentementDonne, nouvelId, suivre } from "@/lib/meta-client";
+import CalButton from "@/components/v3/CalButton";
 
 type Statut = "repos" | "envoi" | "ok" | "erreur";
 type Champs = { prenom: string; societe: string; telephone: string; zone: string; capacite: string };
@@ -37,10 +39,13 @@ export default function Rappel() {
     if (Object.keys(v).length) return;
     setStatut("envoi");
     setMessage("");
+    const eventId = nouvelId("lead");
+    const consentement = consentementDonne();
     try {
-      const r = await fetch("/api/demande", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(f) });
+      const r = await fetch("/api/demande", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...f, consentement, eventId }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.erreur || "Envoi impossible");
+      suivre("Lead", eventId, { content_name: "Rappel résine de sol" });
       setStatut("ok");
     } catch (x) {
       setStatut("erreur");
@@ -66,7 +71,7 @@ export default function Rappel() {
             Réservez un créneau, ou laissez votre numéro : Enzo vous rappelle pour voir ce qu&apos;on peut faire chez vous.
           </p>
           <div className="mt-8 flex flex-col gap-3 min-[520px]:flex-row">
-            <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-p">Réserver 20 min</a>
+            <CalButton className="btn btn-p">Réserver 20 min</CalButton>
             {TELEPHONE && (
               <a href={`tel:${TELEPHONE_LIEN}`} className="btn btn-g">
                 <span className="num font-semibold">{TELEPHONE}</span>
