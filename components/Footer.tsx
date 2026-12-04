@@ -1,22 +1,22 @@
 import Link from "next/link";
 
-// Le pied de page réserve la hauteur du bandeau CTA (var(--band)) pour que
-// rien ne soit masqué en bas de page.
 export default function Footer() {
-  const links = [
-    { href: "/#prix", label: "Prix" },
-    { href: "/#questionnaire", label: "Tester mon cas" },
-    { href: "/blog", label: "Blog" },
+  const liens = [
     { href: "/mentions-legales", label: "Mentions légales" },
     { href: "/politique-de-confidentialite", label: "Confidentialité" },
     { href: "/cgv", label: "CGV" },
   ];
   return (
-    <footer className="border-t border-line pb-[calc(30px+var(--band)+env(safe-area-inset-bottom,0px))] pt-[30px] text-[13.5px] text-steel2">
-      <div className="wrap flex flex-wrap items-center gap-x-[26px] gap-y-[14px]">
-        <span>CreaLeads.ai — plateforme d&apos;acquisition pour les métiers du bâtiment</span>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 min-[861px]:ml-auto" aria-label="Liens du pied de page">
-          {links.map((l) => (
+    <footer className="border-t border-line pb-[calc(32px+env(safe-area-inset-bottom,0px))] pt-10 text-[14px] text-steel2">
+      <div className="wrap flex flex-col gap-6 min-[900px]:flex-row min-[900px]:items-center">
+        <p className="m-0">
+          <span className="font-extrabold text-chalk [font-stretch:118%]">
+            Crea<span className="text-resin">Leads</span>
+          </span>{" "}
+          — des clients pour les applicateurs de résine de sol en Île-de-France.
+        </p>
+        <nav aria-label="Liens légaux" className="flex flex-wrap gap-x-6 gap-y-2 min-[900px]:ml-auto">
+          {liens.map((l) => (
             <Link key={l.href} href={l.href} className="no-underline hover:text-chalk">
               {l.label}
             </Link>

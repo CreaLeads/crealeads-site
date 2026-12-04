@@ -1,21 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_URL, CONTACT, LEGAL, AUTHOR } from "@/lib/site";
+import { OFFRE, TELEPHONE_LIEN } from "@/lib/offre";
 import { OG_IMAGE } from "@/lib/seo";
 
-// Archivo variable, avec l'axe de largeur (wdth) utilisé par les titres
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  style: ["normal", "italic"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+// Archivo variable avec l'axe de largeur (titres larges), JetBrains Mono pour les chiffres
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["700"], variable: "--font-mono", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: "#0D1517",
+  themeColor: "#0A1110",
   colorScheme: "dark",
   viewportFit: "cover",
 };
@@ -23,20 +19,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "CreaLeads.ai — Plateforme d'acquisition pour les métiers du bâtiment",
-    template: "%s — CreaLeads.ai",
+    default: "CreaLeads — Des clients qui veulent un sol en résine, en Île-de-France",
+    template: "%s — CreaLeads",
   },
   description:
-    "Campagnes Meta montées sur votre zone et votre métier, puis une plateforme qui trie, chiffre et relance chaque demande jusqu'au devis envoyé. Construite et utilisée d'abord par Surface Béton, entreprise de résine en Île-de-France.",
+    "Pour les applicateurs de résine de sol en Île-de-France : on trouve les gens qui ont un projet, vous rappelez et vous signez. 1 000 € par mois, 15 demandes qualifiées garanties.",
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: "CreaLeads",
   publisher: "CreaLeads",
-  applicationName: "CreaLeads.ai",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  },
+  applicationName: "CreaLeads",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   icons: {
     icon: [
       { url: "/favicon-v2.ico", sizes: "32x32", type: "image/png" },
@@ -44,51 +36,56 @@ export const metadata: Metadata = {
     ],
     apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
-  openGraph: {
-    siteName: "CreaLeads.ai",
-    locale: "fr_FR",
-    type: "website",
-    images: [OG_IMAGE],
-  },
+  openGraph: { siteName: "CreaLeads", locale: "fr_FR", type: "website", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
-const localBusiness = {
+const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#organization`,
-  name: "CreaLeads.ai",
+  name: "CreaLeads",
   legalName: LEGAL.name,
-  description:
-    "Plateforme d'acquisition pour les métiers du bâtiment : campagnes Meta, pipeline des demandes, assistant devis et relances.",
+  description: "Des demandes de clients pour les applicateurs de résine de sol en Île-de-France.",
   url: SITE_URL,
   logo: `${SITE_URL}/icon-192.png`,
   image: `${SITE_URL}/og-image.jpg`,
   email: CONTACT.email,
-  telephone: CONTACT.phone,
+  ...(TELEPHONE_LIEN ? { telephone: TELEPHONE_LIEN } : {}),
   vatID: LEGAL.vat,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "60 rue François Ier",
-    postalCode: "75008",
-    addressLocality: "Paris",
-    addressCountry: "FR",
-  },
-  areaServed: [
-    { "@type": "AdministrativeArea", name: "Île-de-France" },
-    { "@type": "AdministrativeArea", name: "Centre-Val de Loire" },
-  ],
+  address: { "@type": "PostalAddress", streetAddress: "60 rue François Ier", postalCode: "75008", addressLocality: "Paris", addressCountry: "FR" },
+  areaServed: { "@type": "AdministrativeArea", name: "Île-de-France" },
   founder: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
   sameAs: [AUTHOR.url],
+  makesOffer: {
+    "@type": "Offer",
+    name: "Demandes de clients pour applicateurs de résine de sol",
+    description: `Abonnement mensuel, sans frais de mise en route, engagement ${OFFRE.engagementMois} mois. ${OFFRE.garantieDemandesParMois} demandes qualifiées par mois, sinon le mois suivant est offert. Budget publicitaire en plus, payé directement à Meta.`,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: OFFRE.prixMensuel,
+      priceCurrency: "EUR",
+      unitText: "mois",
+      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+    },
+    areaServed: { "@type": "AdministrativeArea", name: "Île-de-France" },
+  },
 };
+
+// Avant le premier affichage : active les apparitions au scroll seulement si le
+// visiteur n'a pas demandé moins de mouvement (pas de saut de mise en page ensuite).
+const motionFlag = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={archivo.variable}>
+    <html lang="fr" className={`${archivo.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+      </head>
       <body>
         {children}
         <Analytics />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

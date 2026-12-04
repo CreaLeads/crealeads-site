@@ -1,4 +1,4 @@
-import Header from "@/components/home/Header";
+import Header from "@/components/v3/Header";
 import Footer from "@/components/Footer";
 
 export type LegalSection = { h: string; p: (string | string[])[] };
@@ -19,7 +19,7 @@ export default function LegalPage({
   return (
     <>
       <Header />
-      <main className="pad">
+      <main className="section">
         <article className="wrap max-w-[820px]">
           <p className="kicker text-resin">{kicker}</p>
           <h1 className="t-h text-h2">{title}</h1>

@@ -10,23 +10,18 @@ const config: Config = {
     extend: {
       colors: {
         // ─── Cœur, recalé sur la charte du dashboard CreaLeads ───
-        // ─── Charte CreaLeads.ai (refonte novembre 2026) ───
-        // Base pétrole sombre, une seule couleur vivante : le vert résine.
-        ink: "#0D1517", // fond de page
-        ink2: "#121D1F", // surface surélevée
-        ink3: "#182628", // carte
-        line: "#26383A", // filets
-        line2: "#32484A", // bordures marquées
-        steel: "#8DA09F", // texte secondaire
-        steel2: "#6D807F", // texte tertiaire
-        chalk: "#E9EEEB", // texte principal sur sombre
-        paper: "#EDF1EE", // fond des sections claires
-        paper2: "#E0E6E2",
-        paperline: "#C8D2CD", // filets sur clair
-        paperink: "#0D1517",
-        papermuted: "#4B5A57", // texte secondaire sur clair
-        resin: "#00C896", // accent : CTA, chiffres, états actifs
-        resin2: "#00A87C", // accent sur fond clair
+        // ─── Direction « Coulée » (site v3, décembre 2026) ───
+        // Noir pétrole, vert résine, surface polie. Contrastes AA vérifiés.
+        ink: "#0A1110", // fond de page
+        ink2: "#13201D", // carte
+        ink3: "#1A2A26", // carte survolée
+        line: "#22322F", // filets
+        line2: "#2E433F", // bordures marquées
+        chalk: "#ECF2EF", // texte principal (16,8:1)
+        steel: "#9BADA8", // texte secondaire (8,1:1)
+        steel2: "#7F928D", // texte tertiaire (5,8:1)
+        resin: "#2FE0A8", // accent : actions et chiffres (11,2:1)
+        resinink: "#03231A", // texte sur bouton résine (9,8:1)
 
         // ─── Ancienne charte (utilisée par la page /onboarding) ───
         bg: "#f7f8f7",

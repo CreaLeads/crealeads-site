@@ -1,18 +1,20 @@
 /** @type {import('next').NextConfig} */
 
-// Pages retirées lors de la refonte (novembre 2026) : leurs promesses ne
-// correspondaient plus à l'offre. Redirections permanentes vers l'accueil.
+// Pages retirées (novembre et décembre 2026) : leurs promesses ne correspondent
+// plus à l'offre résine à 1 000 €/mois. Redirections permanentes vers l'accueil.
 const RETIRED = [
-  { source: "/metiers", destination: "/#plateforme" },
-  { source: "/metiers/:slug*", destination: "/#plateforme" },
-  { source: "/zones", destination: "/#questionnaire" },
-  { source: "/zones/:slug*", destination: "/#questionnaire" },
-  { source: "/alternative-plateformes-leads", destination: "/#plateforme" },
-  { source: "/plateforme", destination: "/#plateforme" },
-  { source: "/agents", destination: "/#plateforme" },
-  { source: "/offres", destination: "/#prix" },
-  { source: "/tarifs", destination: "/#prix" },
+  { source: "/metiers", destination: "/#comment" },
+  { source: "/metiers/:slug*", destination: "/#comment" },
+  { source: "/zones", destination: "/" },
+  { source: "/zones/:slug*", destination: "/" },
+  { source: "/alternative-plateformes-leads", destination: "/#comment" },
+  { source: "/plateforme", destination: "/#comment" },
+  { source: "/agents", destination: "/#comment" },
+  { source: "/offres", destination: "/#offre" },
+  { source: "/tarifs", destination: "/#offre" },
   { source: "/privacy", destination: "/politique-de-confidentialite" },
+  { source: "/blog", destination: "/" },
+  { source: "/blog/:slug*", destination: "/" },
 ];
 
 const nextConfig = {

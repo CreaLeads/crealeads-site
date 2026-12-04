@@ -1,17 +1,12 @@
-// Constantes partagées du site. La marque affichée est « CreaLeads.ai », mais
-// le domaine servi reste www.crealeads.fr tant que crealeads.ai n'est pas
-// rattaché (crealeads.fr redirige vers www.crealeads.fr).
+// Constantes partagées du site (crealeads.fr redirige vers www.crealeads.fr).
 export const SITE_URL = "https://www.crealeads.fr";
-export const BRAND = "CreaLeads.ai";
+export const BRAND = "CreaLeads";
 
+// Aucun numéro de téléphone en dur : il vient de NEXT_PUBLIC_TELEPHONE_PRO
+// (voir lib/offre.ts). Vide tant que la variable n'est pas définie.
 export const CONTACT = {
   email: "contact.crealeads@gmail.com",
-  phone: "+33663675254",
-  phoneDisplay: "06 63 67 52 54",
 };
-
-// Abonnement mensuel affiché dans la section Prix
-export const PRICE_MONTHLY = "550 €";
 
 // Informations légales (entreprise individuelle)
 export const LEGAL = {
@@ -27,7 +22,6 @@ export const LEGAL = {
 
 export const AUTHOR = {
   name: "Enzo Wagner",
-  role: "Dirigeant de Surface Béton, fondateur de CreaLeads",
-  bio: "Enzo dirige Surface Béton, une entreprise de résine et de béton ciré en Île-de-France. Il a construit CreaLeads pour sa propre entreprise : les demandes arrivent dans la plateforme, sont triées, chiffrées et relancées. Il l'ouvre aujourd'hui à d'autres entreprises du bâtiment.",
+  role: "Fondateur de CreaLeads, dirigeant de Surface Béton",
   url: "https://www.linkedin.com/in/enzo-wagner",
 };

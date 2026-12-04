@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalPage
       kicker="RGPD"
       title="Politique de confidentialité"
-      updated="24 novembre 2026"
+      updated="4 décembre 2026"
       sections={[
         {
           h: "Responsable du traitement",
@@ -23,17 +23,18 @@ export default function PrivacyPage() {
           h: "Données collectées et finalités",
           p: [
             [
-              "Questionnaire de l'accueil : prénom, entreprise (facultatif), téléphone, et vos trois réponses (métier, zone de déplacement, capacité mensuelle). Avec la demande sont aussi enregistrés le navigateur utilisé et la page d'origine. Finalité : vous rappeler pour l'audit et préparer cet appel (base légale : mesures précontractuelles prises à votre demande).",
+              "Formulaire de rappel de l'accueil : prénom, entreprise (facultatif), téléphone, zone d'intervention et nombre de chantiers que vous pouvez prendre en plus. Avec la demande sont aussi enregistrés le navigateur utilisé et la page d'origine. Finalité : vous rappeler et préparer cet échange (base légale : mesures précontractuelles prises à votre demande).",
+              "Prise de rendez-vous : le bouton « Réserver 20 min » ouvre le service Cal.com, qui recueille vos nom, e-mail et créneau choisi selon sa propre politique de confidentialité.",
               "Formulaire d'onboarding client : informations sur votre entreprise, vos zones et vos visuels, pour exécuter le contrat (base légale : exécution du contrat).",
-              "Mesure d'audience (Vercel Analytics) : statistiques de visite agrégées et anonymes, y compris le passage des étapes du questionnaire, sans cookie publicitaire.",
+              "Mesure d'audience (Vercel Analytics) : statistiques de visite agrégées et anonymes, sans cookie publicitaire.",
             ],
-            "Nous ne vendons ni ne louons vos données. Elles ne servent à rien d'autre qu'aux finalités ci-dessus. Remplir le questionnaire ne déclenche aucun appel automatique.",
+            "Nous ne vendons ni ne louons vos données. Elles ne servent à rien d'autre qu'aux finalités ci-dessus.",
           ],
         },
         {
           h: "Destinataires et sous-traitants",
           p: [
-            "Vos données sont traitées par l'éditeur et par des sous-traitants techniques qui agissent sur instruction : Vercel (hébergement et mesure d'audience), Supabase (base de données et stockage), Resend (envoi des e-mails de notification). Certains de ces prestataires peuvent héberger des données hors de l'Union européenne ; ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne.",
+            "Vos données sont traitées par l'éditeur et par des sous-traitants techniques qui agissent sur instruction : Vercel (hébergement et mesure d'audience), Supabase (base de données et stockage), Resend (envoi des e-mails liés à l'onboarding), Cal.com (prise de rendez-vous). Certains de ces prestataires peuvent héberger des données hors de l'Union européenne ; ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne.",
           ],
         },
         {

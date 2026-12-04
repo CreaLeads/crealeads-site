@@ -1,6 +1,7 @@
 import LegalPage from "@/components/LegalPage";
 import { pageMeta } from "@/lib/seo";
 import { LEGAL, CONTACT, SITE_URL } from "@/lib/site";
+import { TELEPHONE } from "@/lib/offre";
 
 export const metadata = pageMeta({
   title: "Mentions légales",
@@ -24,7 +25,7 @@ export default function MentionsLegalesPage() {
               `SIREN : ${LEGAL.siren}`,
               `Code NAF : ${LEGAL.naf}`,
               `N° de TVA intracommunautaire : ${LEGAL.vat} — ${LEGAL.vatNote}`,
-              `Téléphone : ${CONTACT.phoneDisplay}`,
+              ...(TELEPHONE ? [`Téléphone : ${TELEPHONE}`] : []),
               `E-mail : ${CONTACT.email}`,
             ],
             `Directeur de la publication : ${LEGAL.director}.`,
