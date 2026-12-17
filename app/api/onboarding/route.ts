@@ -57,7 +57,7 @@ async function rollback(admin: SupabaseClient, userId: string | null, clientId: 
 
 export async function POST(req: Request) {
   // 0) Configuration serveur
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL; // SUPABASE_URL : nom créé par l'intégration Supabase de Vercel
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
     return fail("Configuration serveur incomplète (Supabase). Réessayez plus tard ou contactez-nous.", 500);

@@ -3,11 +3,12 @@
 // campagnes Meta d'août à novembre 2026) : ne rien ajouter qui ne soit pas vérifié.
 
 export const OFFRE = {
-  prixMensuel: 1000, // € / mois
-  fraisMiseEnRoute: 0,
-  engagementMois: 3,
-  garantieDemandesParMois: 15,
-  metier: "applicateurs de résine de sol",
+  prixMensuel: 1000, // € HT / mois
+  fraisSetup: 0,
+  engagement: false, // résiliable chaque mois
+  garantieDemandes: 15, // demandes qualifiées le premier mois, sinon premier mois remboursé
+  delaiRappelHeures: 24, // condition de la garantie : rappel des leads signalés via l'app
+  cible: "artisans du BTP et PME du bâtiment",
   zone: "Île-de-France",
 };
 
@@ -30,10 +31,7 @@ export const PREUVE = {
 
 export const CAL_URL = "https://cal.eu/enzo-crealeads/20min";
 
-// Téléphone affiché : uniquement s'il est fourni par variable d'environnement
-// (jamais de numéro en dur).
-export const TELEPHONE = process.env.NEXT_PUBLIC_TELEPHONE_PRO || "";
-export const TELEPHONE_LIEN = TELEPHONE.replace(/[^\d+]/g, "").replace(/^0/, "+33");
+// Aucun numéro de téléphone sur le site (règle de décembre 2026).
 
 // 63560 → « 63 560 » (espace fine insécable)
 export const milliers = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
