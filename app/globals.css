@@ -134,8 +134,9 @@
   .halo {
     position: absolute;
     border-radius: 50%;
-    filter: blur(60px);
-    background: radial-gradient(closest-side, rgba(18, 209, 192, 0.35), rgba(21, 196, 222, 0.12) 60%, transparent);
+    /* Pas de filter: blur : Safari efface le contenu des sections quand un grand
+       calque flou et animé y est coupé par overflow-hidden. Le dégradé suffit. */
+    background: radial-gradient(closest-side, rgba(18, 209, 192, 0.3), rgba(21, 196, 222, 0.12) 45%, rgba(21, 196, 222, 0.04) 70%, transparent);
     pointer-events: none;
   }
 
@@ -158,6 +159,17 @@ html.mouvement [data-reveal] {
 html.mouvement [data-reveal].visible {
   opacity: 1;
   transform: none;
+}
+/* Filet de sécurité : si le script ne révèle pas un bloc (navigateur qui
+   bloque, erreur JS), il apparaît quand même après 2 s */
+html.mouvement [data-reveal]:not(.visible) {
+  animation: reveal-secours 0.6s ease 2s forwards;
+}
+@keyframes reveal-secours {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Loader de marque : 0,8 s, une fois par session, retiré en CSS pur */
