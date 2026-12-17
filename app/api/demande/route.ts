@@ -11,7 +11,7 @@ const s = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: Request) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL; // SUPABASE_URL : nom créé par l'intégration Supabase de Vercel
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return NextResponse.json({ ok: false, erreur: "indisponible" }, { status: 503 });
 
