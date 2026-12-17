@@ -185,6 +185,43 @@ export const fr = {
       ],
     },
   },
+  pageMethode: {
+    surtitre: "La méthode",
+    titre: "Une machine qui transforme un clic en rendez-vous.",
+    texte: "De la pub au chantier, chaque étape est prise en charge. Vous n'intervenez qu'à la fin : quand le client vous attend.",
+    etapes: {
+      surtitre: "Étape par étape",
+      titre: "Ce qui se passe entre la pub et le chantier.",
+      vous: "Votre part",
+      nous: "La machine",
+      items: [
+        { titre: "La pub tourne", texte: "Votre campagne Meta est diffusée aux bonnes personnes : votre métier, votre zone.", vous: false },
+        { titre: "Le lead arrive dans l'app", texte: "Nom, ville, projet : la demande s'affiche en temps réel sur votre téléphone.", vous: false },
+        { titre: "Un message part en quelques minutes", texte: "Le lead reçoit un message avec un lien pour réserver, pendant qu'il pense encore à son projet.", vous: false },
+        { titre: "Il choisit son créneau", texte: "Le rendez-vous tombe directement dans l'agenda de l'app. Rien à ressaisir.", vous: false },
+        { titre: "S'il ne répond pas", texte: "Une relance part automatiquement. Toujours rien ? L'app vous notifie pour l'appeler vous-même.", vous: false, branche: true },
+        { titre: "Le rendez-vous", texte: "Vous arrivez chez un client qui vous attend, avec son projet sous les yeux.", vous: true },
+        { titre: "Le chantier", texte: "Vous chiffrez, vous signez. Ça, c'est votre métier.", vous: true },
+      ],
+    },
+    vitesse: {
+      surtitre: "Le vrai levier",
+      titre: "La vitesse de réponse fait le rendez-vous.",
+      texte: "Quelqu'un qui demande un devis contacte souvent plusieurs artisans. Celui qui répond le premier lui parle pendant qu'il est encore décidé. Les autres rappellent un client qui a déjà choisi. C'est pour ça que chaque lead reçoit un message en quelques minutes, même quand vous êtes sur un toit.",
+      sans: { titre: "Sans système", points: ["La demande attend que vous la voyiez", "Vous rappelez le soir ou le lendemain", "Le client a déjà parlé à quelqu'un d'autre"] },
+      avec: { titre: "Avec CreaLeads", points: ["Message envoyé en quelques minutes", "Le client réserve lui-même son créneau", "Vous ne rappelez que ceux qui n'ont pas répondu"] },
+    },
+    poles: {
+      surtitre: "Les quatre pôles",
+      titre: "Qui fait quoi dans la machine.",
+      items: [
+        { nom: "Acquisition", role: "Faire venir les demandes", points: ["Campagnes Meta créées et pilotées pour vous", "Ciblage par métier et par zone", "Optimisation chaque semaine", "Budget pub sur votre propre compte"] },
+        { nom: "CreaFlow", tag: "IA", role: "Transformer la demande en rendez-vous", points: ["Message automatique en quelques minutes, avec lien de réservation", "Qualification : ville, projet, surface ou budget, délai", "Relance automatique si pas de réponse", "Rendez-vous posé dans l'agenda de l'app, ou lead signalé pour un rappel"] },
+        { nom: "CreaMotion", role: "Arrêter le scroll", points: ["Créas vidéo pensées pour les réseaux", "Tournées à partir de vos chantiers quand c'est possible"] },
+        { nom: "CreaWeb", role: "Transformer le clic", points: ["Landing page dédiée, rapide sur mobile", "Formulaire qui qualifie dès la première demande"] },
+      ],
+    },
+  },
 };
 
 export type Messages = typeof fr;

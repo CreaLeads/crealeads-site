@@ -186,4 +186,41 @@ export const en: Messages = {
       ],
     },
   },
+  pageMethode: {
+    surtitre: "The method",
+    titre: "A machine that turns a click into an appointment.",
+    texte: "From the ad to the job site, every step is handled. You only step in at the end: when the client is expecting you.",
+    etapes: {
+      surtitre: "Step by step",
+      titre: "What happens between the ad and the job site.",
+      vous: "Your part",
+      nous: "The machine",
+      items: [
+        { titre: "The ad runs", texte: "Your Meta campaign reaches the right people: your trade, your area.", vous: false },
+        { titre: "The lead lands in the app", texte: "Name, town, project: the request shows up in real time on your phone.", vous: false },
+        { titre: "A message goes out within minutes", texte: "The lead gets a message with a booking link while they're still thinking about their project.", vous: false },
+        { titre: "They pick a slot", texte: "The appointment goes straight into the app's calendar. Nothing to re-type.", vous: false },
+        { titre: "If they don't reply", texte: "A follow-up goes out automatically. Still nothing? The app tells you to call them yourself.", vous: false, branche: true },
+        { titre: "The appointment", texte: "You arrive at a client who is expecting you, with their project in front of you.", vous: true },
+        { titre: "The job", texte: "You quote, you sign. That's your trade.", vous: true },
+      ],
+    },
+    vitesse: {
+      surtitre: "The real lever",
+      titre: "Speed of reply is what books the appointment.",
+      texte: "Someone asking for a quote often contacts several tradespeople. The one who replies first talks to them while they're still decided. The others call back a client who has already chosen. That's why every lead gets a message within minutes, even when you're up on a roof.",
+      sans: { titre: "Without a system", points: ["The request waits until you see it", "You call back in the evening or the next day", "The client has already spoken to someone else"] },
+      avec: { titre: "With CreaLeads", points: ["Message sent within minutes", "The client books their own slot", "You only call back those who didn't reply"] },
+    },
+    poles: {
+      surtitre: "The four units",
+      titre: "Who does what in the machine.",
+      items: [
+        { nom: "Acquisition", role: "Bring in the requests", points: ["Meta campaigns built and run for you", "Targeting by trade and area", "Weekly optimisation", "Ad budget on your own account"] },
+        { nom: "CreaFlow", tag: "AI", role: "Turn the request into an appointment", points: ["Automatic message within minutes, with a booking link", "Qualification: town, project, surface area or budget, timing", "Automatic follow-up if there's no reply", "Appointment booked in the app's calendar, or lead flagged for a call"] },
+        { nom: "CreaMotion", role: "Stop the scroll", points: ["Video ads made for social media", "Shot from your own job sites when possible"] },
+        { nom: "CreaWeb", role: "Convert the click", points: ["A dedicated landing page, fast on mobile", "A form that qualifies from the very first request"] },
+      ],
+    },
+  },
 };
