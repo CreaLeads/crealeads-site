@@ -1,108 +1,63 @@
 import type { Config } from "tailwindcss";
 
+// Design system CreaLeads (identité de décembre 2026)
+// Thème clair. Le turquoise ne porte jamais de texte sur fond clair
+// (contraste 1,9) : il sert aux fonds de bouton, halos et accents graphiques.
+// Contrastes AA vérifiés pour chaque couple texte/fond listé ci-dessous.
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}", "./messages/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // ─── Cœur, recalé sur la charte du dashboard CreaLeads ───
-        // ─── Direction « Coulée » (site v3, décembre 2026) ───
-        // Noir pétrole, vert résine, surface polie. Contrastes AA vérifiés.
-        ink: "#0A1110", // fond de page
-        ink2: "#13201D", // carte
-        ink3: "#1A2A26", // carte survolée
-        line: "#22322F", // filets
-        line2: "#2E433F", // bordures marquées
-        chalk: "#ECF2EF", // texte principal (16,8:1)
-        steel: "#9BADA8", // texte secondaire (8,1:1)
-        steel2: "#7F928D", // texte tertiaire (5,8:1)
-        resin: "#2FE0A8", // accent : actions et chiffres (11,2:1)
-        resinink: "#03231A", // texte sur bouton résine (9,8:1)
-
-        // ─── Ancienne charte (utilisée par la page /onboarding) ───
-        bg: "#f7f8f7",
-        emerald: "#40ce9b", // accent marque (dashboard: brand-400)
-        "emerald-dark": "#17936b", // brand-600 — vert texte lisible
-        "emerald-light": "#6fddb5", // brand-300 — hover clair
-        "ink-60": "rgba(15, 26, 22, 0.6)",
-        "ink-40": "rgba(15, 26, 22, 0.4)",
-        "ink-20": "rgba(15, 26, 22, 0.2)",
-        "ink-10": "rgba(15, 26, 22, 0.1)",
-        "ink-05": "rgba(15, 26, 22, 0.05)",
-
-        // ─── Tokens sémantiques du dashboard (composants produit portés) ───
-        brand: {
-          50: "#ecfbf5",
-          100: "#d2f5e7",
-          200: "#a6ebd0",
-          300: "#6fddb5",
-          400: "#40ce9b",
-          500: "#22b584",
-          600: "#17936b",
-          700: "#147553",
-          900: "#0b3e2d",
-        },
-        canvas: "#edeeec", // fond derrière la carte flottante (shell)
-        surface: "#ffffff", // cartes
-        "surface-alt": "#fbfcfb", // zones secondaires / en-têtes de table
-        stroke: "#e8ebe9", // bordure
-        "stroke-strong": "#d4dad6",
-        foreground: "#0f1a16",
-        muted: "#5c6b64", // texte secondaire
-        faint: "#8b9891", // texte tertiaire / labels
-        primary: "#40ce9b",
-        success: "#22b584",
-        warning: "#e8a33d",
-        danger: "#dc5b4a",
-        info: "#3b82c4",
-      },
-      borderRadius: {
-        pill: "999px",
-        card: "20px",
-      },
-      boxShadow: {
-        lift: "0 8px 24px rgba(15, 26, 22, 0.08)",
-        "ds-sm": "0 1px 2px rgba(15, 26, 22, 0.04)",
-        "ds-md": "0 2px 8px rgba(15, 26, 22, 0.06), 0 1px 2px rgba(15, 26, 22, 0.04)",
+        // Marque
+        signature: { DEFAULT: "#12D1C0", to: "#15C4DE" }, // turquoise, dégradé 12D1C0 → 15C4DE
+        encre: "#06212A", // texte principal (16,7:1 sur blanc)
+        profond: "#05313A", // sections sombres, pied de page (blanc dessus : 13,9:1)
+        brume: "#F6FAFB", // fond clair alterné
+        // Rôles
+        sarcelle: "#08766E", // texte d'accent sur fond clair (5,5:1)
+        gris: "#4B636B", // texte secondaire (6,4:1 sur blanc, 6,1:1 sur brume)
+        filet: "#E2ECEE", // bordures
+        "filet-fort": "#C9DADD",
+        "sur-sombre": "#A9C3C8", // texte secondaire sur profond (7,5:1)
       },
       fontFamily: {
-        sans: ["var(--font-archivo)", "Helvetica Neue", "Arial", "sans-serif"],
-        display: ["var(--font-archivo)", "Helvetica Neue", "Arial", "sans-serif"],
+        titre: ["var(--font-syne)", "Arial", "sans-serif"],
+        sans: ["var(--font-inter)", "Helvetica Neue", "Arial", "sans-serif"],
       },
       fontSize: {
-        // Titres de la charte CreaLeads.ai (poids 780, largeur 112 % via .t-h)
-        h1: ["clamp(33px, 5.6vw, 61px)", { lineHeight: "1.03", letterSpacing: "-0.022em" }],
-        h2: ["clamp(27px, 3.9vw, 42px)", { lineHeight: "1.03", letterSpacing: "-0.022em" }],
-        h3: ["clamp(18px, 2vw, 21px)", { lineHeight: "1.18", letterSpacing: "-0.012em" }],
-        lead: ["clamp(16px, 1.6vw, 18.5px)", { lineHeight: "1.58" }],
-        // Tailles RÉDUITES pour un rendu plus pro et équilibré
-        "display-xl": ["clamp(2.25rem, 5.5vw, 4.5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em", fontWeight: "800" }],
-        "display-lg": ["clamp(2rem, 4.5vw, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.025em", fontWeight: "800" }],
-        "display-md": ["clamp(1.65rem, 3.5vw, 2.75rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "display-sm": ["clamp(1.35rem, 2.5vw, 1.875rem)", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+        // Échelle typographique, mobile d'abord
+        "titre-xl": ["clamp(2.15rem, 5vw, 4rem)", { lineHeight: "1.04", letterSpacing: "-0.03em" }],
+        "titre-l": ["clamp(1.85rem, 3.6vw, 2.9rem)", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
+        "titre-m": ["clamp(1.4rem, 2.5vw, 2rem)", { lineHeight: "1.12", letterSpacing: "-0.02em" }],
+        "titre-s": ["clamp(1.15rem, 1.6vw, 1.35rem)", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
+        intro: ["clamp(1.05rem, 1.5vw, 1.25rem)", { lineHeight: "1.55" }],
       },
-      animation: {
-        "marquee": "marquee 28s linear infinite",
-        "fade-up": "fade-up 0.6s ease-out forwards",
-        "fade-in": "fade-in 0.8s ease-out forwards",
+      borderRadius: {
+        carte: "20px",
+        pilule: "999px",
+      },
+      boxShadow: {
+        carte: "0 1px 2px rgba(6,33,42,0.04), 0 8px 24px -12px rgba(6,33,42,0.10)",
+        flottante: "0 24px 60px -24px rgba(6,33,42,0.25)",
+        halo: "0 18px 50px -18px rgba(18,209,192,0.55)",
+      },
+      backgroundImage: {
+        signature: "linear-gradient(135deg, #12D1C0 0%, #15C4DE 100%)",
       },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
+        derive: {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
+          "50%": { transform: "translate3d(3%, -4%, 0) scale(1.08)" },
         },
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        pulse_point: {
+          "0%, 100%": { transform: "scale(1)", opacity: "1" },
+          "50%": { transform: "scale(1.6)", opacity: "0.55" },
         },
-        "fade-in": {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
+      },
+      animation: {
+        derive: "derive 14s ease-in-out infinite",
+        "pulse-point": "pulse_point 0.8s ease-in-out infinite",
       },
     },
   },

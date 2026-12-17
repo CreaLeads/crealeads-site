@@ -2,8 +2,8 @@
 export const SITE_URL = "https://www.crealeads.fr";
 export const BRAND = "CreaLeads";
 
-// Aucun numéro de téléphone en dur : il vient de NEXT_PUBLIC_TELEPHONE_PRO
-// (voir lib/offre.ts). Vide tant que la variable n'est pas définie.
+// Aucun numéro de téléphone sur le site, ni en dur ni par variable
+// (règle de décembre 2026).
 export const CONTACT = {
   email: "contact.crealeads@gmail.com",
 };

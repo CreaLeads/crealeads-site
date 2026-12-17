@@ -30,10 +30,7 @@ export const PREUVE = {
 
 export const CAL_URL = "https://cal.eu/enzo-crealeads/20min";
 
-// Téléphone affiché : uniquement s'il est fourni par variable d'environnement
-// (jamais de numéro en dur).
-export const TELEPHONE = process.env.NEXT_PUBLIC_TELEPHONE_PRO || "";
-export const TELEPHONE_LIEN = TELEPHONE.replace(/[^\d+]/g, "").replace(/^0/, "+33");
+// Aucun numéro de téléphone sur le site (règle de décembre 2026).
 
 // 63560 → « 63 560 » (espace fine insécable)
 export const milliers = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
