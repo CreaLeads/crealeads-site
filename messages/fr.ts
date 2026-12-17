@@ -222,6 +222,44 @@ export const fr = {
       ],
     },
   },
+  pageResultats: {
+    surtitre: "Résultats",
+    titre: "Des chiffres, pas des promesses.",
+    texte: "Ce que la machine produit chez nos clients, et sur notre propre entreprise, là où on la teste avant de vous la confier.",
+    chiffres: {
+      surtitre: "En chiffres",
+      titre: "Trois chiffres qui résument le travail.",
+      items: [
+        { valeur: "+20", titre: "artisans & PME accompagnés", texte: "Des métiers différents du bâtiment, une même machine : la pub, la réponse en quelques minutes, le rendez-vous dans l'agenda." },
+        { valeur: "+50 000 €", titre: "de budget pub géré", texte: "Du budget Meta piloté pour nos clients. Il reste sur leur propre compte publicitaire : ils voient chaque euro et gardent la main." },
+        { valeur: "x3", titre: "sur les RDV bookés de nos clients", texte: "Le levier, c'est la vitesse : un lead recontacté en quelques minutes, avec un lien pour réserver, prend rendez-vous bien plus souvent." },
+      ],
+    },
+    cas: {
+      surtitre: "Étude de cas",
+      titre: "SurfaceBéton, notre labo terrain.",
+      contexteTitre: "Le contexte",
+      contexte: "SurfaceBéton, c'est notre propre entreprise de résine et de béton ciré, en Île-de-France. Avant de proposer quoi que ce soit, on fait tourner le système sur elle : de vraies pubs, de vraies demandes, de vrais chantiers.",
+      faitTitre: "Ce qu'on a mis en place",
+      fait: ["Pub Meta ciblée sur le métier et la zone", "Chaque demande recontactée en quelques minutes", "Rendez-vous posés dans l'agenda de l'app", "Suivi de chaque demande jusqu'au chantier"],
+      periode: "D'août à novembre 2026",
+      resultats: [
+        { valeur: "164", texte: "demandes reçues" },
+        { valeur: "10,70 €", texte: "de pub par demande" },
+        { valeur: "4", texte: "chantiers signés" },
+        { valeur: "63 560 €", texte: "HT, le plus gros chantier, parti d'une demande Facebook" },
+      ],
+      comparaisonTitre: "Ce qu'un chantier peut rapporter",
+      pub: { label: "Pub sur la période", valeur: "≈ 1 750 €", detail: "164 demandes × 10,70 €" },
+      chantier: { label: "Le plus gros chantier signé", valeur: "63 560 € HT" },
+      retenirTitre: "Ce qu'on en retient",
+      retenir: [
+        "Un seul chantier peut payer de nombreux mois de pub.",
+        "La vitesse de réponse compte autant que la pub elle-même.",
+        "Une demande qualifiée vaut mieux que dix contacts à trier.",
+      ],
+    },
+  },
 };
 
 export type Messages = typeof fr;

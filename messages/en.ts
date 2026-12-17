@@ -223,4 +223,42 @@ export const en: Messages = {
       ],
     },
   },
+  pageResultats: {
+    surtitre: "Results",
+    titre: "Figures, not promises.",
+    texte: "What the machine delivers for our clients, and on our own company, where we test it before handing it to you.",
+    chiffres: {
+      surtitre: "In numbers",
+      titre: "Three figures that sum up the work.",
+      items: [
+        { valeur: "20+", titre: "tradespeople & SMEs supported", texte: "Different building trades, one machine: the ads, the reply within minutes, the appointment in the calendar." },
+        { valeur: "€50,000+", titre: "in ad budget managed", texte: "Meta budget run for our clients. It stays on their own ad account: they see every euro and stay in control." },
+        { valeur: "3x", titre: "more booked appointments for our clients", texte: "The lever is speed: a lead contacted within minutes, with a booking link, books an appointment far more often." },
+      ],
+    },
+    cas: {
+      surtitre: "Case study",
+      titre: "SurfaceBéton, our field lab.",
+      contexteTitre: "The context",
+      contexte: "SurfaceBéton is our own resin and polished concrete company in the Paris region. Before offering anything, we run the system on it: real ads, real requests, real job sites.",
+      faitTitre: "What we put in place",
+      fait: ["Meta ads targeted on the trade and the area", "Every request contacted within minutes", "Appointments booked in the app's calendar", "Every request followed through to the job"],
+      periode: "August to November 2026",
+      resultats: [
+        { valeur: "164", texte: "requests received" },
+        { valeur: "€10.70", texte: "in ads per request" },
+        { valeur: "4", texte: "jobs signed" },
+        { valeur: "€63,560", texte: "excl. VAT, the largest job, from a Facebook request" },
+      ],
+      comparaisonTitre: "What one job can bring in",
+      pub: { label: "Ads over the period", valeur: "≈ €1,750", detail: "164 requests × €10.70" },
+      chantier: { label: "Largest job signed", valeur: "€63,560 excl. VAT" },
+      retenirTitre: "What we take away",
+      retenir: [
+        "A single job can pay for many months of ads.",
+        "Speed of reply matters as much as the ads themselves.",
+        "One qualified request is worth more than ten contacts to sort.",
+      ],
+    },
+  },
 };

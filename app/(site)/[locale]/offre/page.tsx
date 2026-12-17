@@ -96,9 +96,9 @@ export default function PageOffre({ params }: Props) {
       {/* Garantie encadrée */}
       <section className="section pt-0">
         <div className="conteneur">
-          <div className="rounded-[28px] border-2 border-signature bg-white p-8 shadow-halo min-[860px]:p-14" data-reveal>
+          <div className="rounded-[28px] border-2 border-signature bg-white p-5 shadow-halo min-[400px]:p-8 min-[860px]:p-14" data-reveal>
             <div className="grid gap-10 min-[960px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] min-[960px]:gap-14">
-              <div>
+              <div className="min-w-0">
                 <p className="surtitre m-0">{o.garantie.surtitre}</p>
                 <h2 className="mt-4 text-titre-l">{o.garantie.titre}</h2>
                 <p className="m-0 mt-5 text-intro text-encre">{o.garantie.condition}</p>

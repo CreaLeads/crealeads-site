@@ -106,21 +106,21 @@ export function Labo({ t }: P) {
   return (
     <section className="section">
       <div className="conteneur">
-        <div className="relative overflow-hidden rounded-[28px] border border-filet bg-white p-7 min-[860px]:p-14" data-reveal>
+        <div className="relative overflow-hidden rounded-[28px] border border-filet bg-white p-5 min-[400px]:p-7 min-[860px]:p-14" data-reveal>
           <div aria-hidden="true" className="halo -left-32 -top-40 h-96 w-96 opacity-60" />
           <div className="relative grid gap-10 min-[960px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[960px]:items-end">
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               <p className="surtitre m-0">{l.surtitre}</p>
               <h2 className="text-titre-l">{l.titre}</h2>
               <p className="m-0 text-intro text-gris">{l.texte}</p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="m-0 mb-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-gris">{l.periode}</p>
               <ul className="m-0 grid list-none gap-px overflow-hidden rounded-carte border border-filet bg-filet p-0">
                 {l.chiffres.map((c) => (
-                  <li key={c.texte} className="flex items-baseline justify-between gap-4 bg-white px-5 py-4">
-                    <span className="text-[15.5px] text-gris">{c.texte}</span>
-                    <span className="whitespace-nowrap font-titre text-[24px] font-extrabold tracking-[-0.02em] text-encre">{c.valeur}</span>
+                  <li key={c.texte} className="flex items-baseline justify-between gap-3 bg-white px-4 py-4 min-[400px]:gap-4 min-[400px]:px-5">
+                    <span className="min-w-0 text-[15px] text-gris">{c.texte}</span>
+                    <span className="whitespace-nowrap font-titre text-[20px] font-extrabold tracking-[-0.02em] text-encre min-[400px]:text-[24px]">{c.valeur}</span>
                   </li>
                 ))}
               </ul>
