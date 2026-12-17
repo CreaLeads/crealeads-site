@@ -7,7 +7,7 @@ import { LOCALES, isLocale, type Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { SITE_URL, CONTACT, LEGAL } from "@/lib/site";
 import { OFFRE } from "@/lib/offre";
-import { OG_IMAGE } from "@/lib/seo";
+import { OG_IMAGES } from "@/lib/seo";
 import EnTete from "@/components/ui/EnTete";
 import PiedDePage from "@/components/ui/PiedDePage";
 import Loader from "@/components/ui/Loader";
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
     title: { default: t.meta.accueil.title, template: "%s — CreaLeads" },
     description: t.meta.accueil.description,
     applicationName: "CreaLeads",
-    openGraph: { siteName: "CreaLeads", type: "website", images: [OG_IMAGE] },
-    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+    openGraph: { siteName: "CreaLeads", type: "website", images: [OG_IMAGES[locale]] },
+    twitter: { card: "summary_large_image", images: [OG_IMAGES[locale].url] },
     robots: { index: true, follow: true },
   };
 }

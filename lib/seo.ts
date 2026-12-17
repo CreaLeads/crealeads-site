@@ -9,6 +9,12 @@ export const OG_IMAGE = {
   alt: "crealeads. — Des clients qui viennent. Du temps qui revient.",
 };
 
+// Image de partage par langue (générée à 1200 × 630, aux couleurs de la marque)
+export const OG_IMAGES: Record<"fr" | "en", typeof OG_IMAGE> = {
+  fr: OG_IMAGE,
+  en: { url: "/og-image-en.jpg", width: 1200, height: 630, alt: "crealeads. — Clients who come to you. Time that comes back." },
+};
+
 const OG_LOCALE: Record<Locale, string> = { fr: "fr_FR", en: "en_GB" };
 
 // Métadonnées complètes d'une page traduite : canonique, versions FR/EN
@@ -35,9 +41,9 @@ export function metaPage(locale: Locale, page: PageKey, title: string, descripti
       locale: OG_LOCALE[locale],
       alternateLocale: locale === "fr" ? ["en_GB"] : ["fr_FR"],
       type: "website",
-      images: [OG_IMAGE],
+      images: [OG_IMAGES[locale]],
     },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGES[locale].url] },
   };
 }
 
