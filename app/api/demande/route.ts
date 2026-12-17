@@ -5,43 +5,46 @@ import { envoyerConversion } from "@/lib/meta-capi";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Demande de rappel depuis la page d'accueil → table site_leads (dashboard CreaLeads).
-// Route et validation reprises de la PR #3 (branche refonte-offre-resine-1000).
-// Ajout : conversion Meta « Lead » après consentement.
+// Formulaire de la page Contact → table site_leads (écriture serveur, clé service_role).
+// Conversion Meta « Lead » seulement si le visiteur a accepté la mesure.
 const s = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return NextResponse.json({ ok: false, erreur: "Service indisponible" }, { status: 503 });
+  if (!url || !key) return NextResponse.json({ ok: false, erreur: "indisponible" }, { status: 503 });
 
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-  const prenom = s(b.prenom, 60);
-  const societe = s(b.societe, 120);
-  const telephone = s(b.telephone, 30);
-  const zone = s(b.zone, 80);
-  const capacite = s(b.capacite, 10);
+  // Pot de miel : un humain ne remplit jamais ce champ caché
+  if (s(b.site)) return NextResponse.json({ ok: true });
 
+  const nom = s(b.nom, 80);
+  const metier = s(b.metier, 80);
+  const zone = s(b.zone, 80);
+  const email = s(b.email, 120).toLowerCase();
+  const telephone = s(b.telephone, 30);
+  const message = s(b.message, 2000);
   const chiffres = telephone.replace(/\D/g, "");
-  if (!prenom || !zone || !capacite) return NextResponse.json({ ok: false, erreur: "Champs manquants" }, { status: 400 });
-  if (chiffres.length < 9 || chiffres.length > 13) return NextResponse.json({ ok: false, erreur: "Numéro de téléphone invalide" }, { status: 400 });
-  if (!["1-2", "3-5", "6+"].includes(capacite)) return NextResponse.json({ ok: false, erreur: "Capacité invalide" }, { status: 400 });
+
+  if (!nom || !metier || !zone) return NextResponse.json({ ok: false, erreur: "champs" }, { status: 400 });
+  if (!EMAIL.test(email)) return NextResponse.json({ ok: false, erreur: "email" }, { status: 400 });
+  if (chiffres.length < 9 || chiffres.length > 13) return NextResponse.json({ ok: false, erreur: "telephone" }, { status: 400 });
 
   const sb = createClient(url, key, { auth: { persistSession: false } });
   const { error } = await sb.from("site_leads").insert({
-    prenom,
-    societe: societe || null,
+    prenom: nom,
     telephone,
-    metier: "Résine de sol",
+    email,
+    metier,
     zone,
-    capacite,
-    source: "site-v3",
+    message: message || null,
+    source: s(b.source, 40) || "site-v4-contact",
     user_agent: s(req.headers.get("user-agent"), 300) || null,
     referer: s(req.headers.get("referer"), 300) || null,
   });
-  if (error) return NextResponse.json({ ok: false, erreur: "Envoi impossible" }, { status: 500 });
+  if (error) return NextResponse.json({ ok: false, erreur: "envoi" }, { status: 500 });
 
-  // Conversion « Lead » vers Meta, seulement si le visiteur a accepté la mesure
   if (b.consentement === true && typeof b.eventId === "string") {
     await envoyerConversion(req, { evenement: "Lead", eventId: b.eventId.slice(0, 80), telephone });
   }
