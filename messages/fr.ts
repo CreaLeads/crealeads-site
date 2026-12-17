@@ -82,7 +82,7 @@ export const fr = {
       titre: "Un agenda rempli, sans toucher à la pub.",
       prix: "1 000 €",
       parMois: "/ mois",
-      sansSetup: "Sans frais de setup.",
+      sansSetup: "Sans frais de setup, sans engagement.",
       inclus: [
         "Pub Meta pilotée",
         "L'app CreaLeads : leads en temps réel et agenda intégré",
@@ -133,6 +133,56 @@ export const fr = {
     final: {
       titre: "Votre agenda, rempli. Votre temps, rendu.",
       texte: "20 minutes pour regarder votre métier, votre zone, et ce qu'on peut faire tourner pour vous.",
+    },
+  },
+  pageOffre: {
+    surtitre: "L'offre",
+    titre: "Un agenda rempli de rendez-vous avec des clients prêts à signer.",
+    sousTitre: "Sans toucher à la pub.",
+    texte: "On fait tourner toute la machine : la pub, la réponse à chaque lead, la prise de rendez-vous. Vous, vous recevez des créneaux dans votre agenda.",
+    stack: {
+      surtitre: "Ce qui est inclus",
+      titre: "Tout ce qu'il faut entre la pub et le rendez-vous.",
+      items: [
+        { titre: "Pub Meta pilotée", texte: "Ciblage par métier et par zone, créas, réglages, optimisation chaque semaine. Vous ne touchez jamais au gestionnaire de pub." },
+        { titre: "L'app CreaLeads", texte: "Vos leads arrivent en temps réel sur votre téléphone, avec un agenda intégré. Tout est au même endroit." },
+        { titre: "Chaque lead recontacté en quelques minutes", texte: "Un message part automatiquement dès qu'une demande arrive, et le lead est qualifié avant d'arriver chez vous." },
+        { titre: "Le créneau posé dans votre agenda", texte: "Le client choisit son créneau, il tombe dans l'agenda de l'app. Celui qui ne répond pas vous est signalé pour un rappel direct." },
+        { titre: "Landing et créas vidéo", texte: "Une page dédiée et des vidéos qui arrêtent le scroll, quand il en faut." },
+      ],
+    },
+    prix: {
+      surtitre: "Le prix",
+      titre: "Un seul prix. Tout compris.",
+      montant: "1 000 €",
+      parMois: "/ mois",
+      points: ["Sans frais de setup", "Sans engagement", "Tout le système ci-dessus, inclus"],
+      budget: "Le budget publicitaire est en plus, payé directement à Meta depuis votre compte. Vous le voyez et vous gardez la main dessus.",
+    },
+    garantie: {
+      surtitre: "La garantie",
+      titre: "15 demandes qualifiées le premier mois, ou il est intégralement remboursé.",
+      condition: "La condition : rappeler sous 24 h, depuis l'app, les leads que le système vous signale.",
+      definitionTitre: "Une demande est qualifiée quand :",
+      definition: [
+        "le numéro de téléphone répond ;",
+        "l'adresse du chantier est dans votre zone ;",
+        "le projet démarre dans les 3 mois ;",
+        "la surface ou le budget est renseigné.",
+      ],
+    },
+    rarete: {
+      titre: "Un seul artisan par métier et par zone.",
+      texte: "Si votre concurrent direct travaille déjà avec nous sur votre secteur, on ne vous prendra pas. Réservez 20 minutes pour vérifier si votre zone est libre.",
+    },
+    faq: {
+      surtitre: "Questions sur l'offre",
+      titre: "Avant de réserver.",
+      items: [
+        { q: "Le budget pub est-il compris ?", r: "Non. Vous le payez directement à Meta, depuis votre propre compte : on ne touche pas à cet argent. Le montant se règle avec vous selon votre zone et le nombre de chantiers que vous pouvez prendre." },
+        { q: "Il y a un engagement ?", r: "Non. L'abonnement se résilie à tout moment par e-mail, avec effet à la fin du mois en cours." },
+        { q: "Que se passe-t-il si je n'ai pas 15 demandes qualifiées le premier mois ?", r: "Le premier mois vous est intégralement remboursé, à condition d'avoir rappelé sous 24 h, depuis l'app, les leads que le système vous a signalés." },
+      ],
     },
   },
 };

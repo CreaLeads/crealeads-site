@@ -83,7 +83,7 @@ export const en: Messages = {
       titre: "A full calendar, without touching the ads.",
       prix: "€1,000",
       parMois: "/ month",
-      sansSetup: "No setup fee.",
+      sansSetup: "No setup fee, no commitment.",
       inclus: [
         "Managed Meta ads",
         "The CreaLeads app: real-time leads and a built-in calendar",
@@ -134,6 +134,56 @@ export const en: Messages = {
     final: {
       titre: "Your calendar, filled. Your time, back.",
       texte: "20 minutes to look at your trade, your area, and what we can run for you.",
+    },
+  },
+  pageOffre: {
+    surtitre: "The offer",
+    titre: "A calendar full of appointments with clients ready to sign.",
+    sousTitre: "Without touching the ads.",
+    texte: "We run the whole machine: the ads, the reply to every lead, the booking. You get slots in your calendar.",
+    stack: {
+      surtitre: "What's included",
+      titre: "Everything between the ad and the appointment.",
+      items: [
+        { titre: "Managed Meta ads", texte: "Targeting by trade and area, creatives, settings, weekly optimisation. You never touch the ads manager." },
+        { titre: "The CreaLeads app", texte: "Your leads arrive in real time on your phone, with a built-in calendar. Everything in one place." },
+        { titre: "Every lead contacted within minutes", texte: "A message goes out automatically as soon as a request comes in, and the lead is qualified before it reaches you." },
+        { titre: "The slot booked in your calendar", texte: "The client picks a slot and it lands in the app's calendar. Anyone who doesn't reply is flagged for you to call directly." },
+        { titre: "Landing page and video ads", texte: "A dedicated page and videos that stop the scroll, when needed." },
+      ],
+    },
+    prix: {
+      surtitre: "The price",
+      titre: "One price. Everything included.",
+      montant: "€1,000",
+      parMois: "/ month",
+      points: ["No setup fee", "No commitment", "The whole system above, included"],
+      budget: "The ad budget is on top, paid directly to Meta from your own account. You see it and you stay in control of it.",
+    },
+    garantie: {
+      surtitre: "The guarantee",
+      titre: "15 qualified requests in the first month, or it's fully refunded.",
+      condition: "The condition: call back within 24 hours, from the app, the leads the system flags for you.",
+      definitionTitre: "A request is qualified when:",
+      definition: [
+        "the phone number answers;",
+        "the job site address is in your area;",
+        "the project starts within 3 months;",
+        "the surface area or budget is filled in.",
+      ],
+    },
+    rarete: {
+      titre: "Only one tradesperson per trade and per area.",
+      texte: "If your direct competitor already works with us in your area, we won't take you on. Book 20 minutes to check whether your area is still open.",
+    },
+    faq: {
+      surtitre: "Questions about the offer",
+      titre: "Before you book.",
+      items: [
+        { q: "Is the ad budget included?", r: "No. You pay it directly to Meta, from your own account: we never touch that money. The amount is set with you, based on your area and how many jobs you can take on." },
+        { q: "Is there a commitment?", r: "No. The subscription can be cancelled at any time by email, effective at the end of the current month." },
+        { q: "What if I don't get 15 qualified requests in the first month?", r: "The first month is fully refunded, provided you called back within 24 hours, from the app, the leads the system flagged for you." },
+      ],
     },
   },
 };

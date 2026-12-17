@@ -27,8 +27,8 @@ const config: Config = {
       },
       fontSize: {
         // Échelle typographique, mobile d'abord
-        "titre-xl": ["clamp(2.15rem, 5vw, 4rem)", { lineHeight: "1.04", letterSpacing: "-0.03em" }],
-        "titre-l": ["clamp(1.85rem, 3.6vw, 2.9rem)", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
+        "titre-xl": ["clamp(1.8rem, 5vw, 4rem)", { lineHeight: "1.04", letterSpacing: "-0.03em" }],
+        "titre-l": ["clamp(1.65rem, 3.6vw, 2.9rem)", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
         "titre-m": ["clamp(1.4rem, 2.5vw, 2rem)", { lineHeight: "1.12", letterSpacing: "-0.02em" }],
         "titre-s": ["clamp(1.15rem, 1.6vw, 1.35rem)", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
         intro: ["clamp(1.05rem, 1.5vw, 1.25rem)", { lineHeight: "1.55" }],

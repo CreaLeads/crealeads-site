@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { chemin, LOCALES, PAGES, type PageKey } from "@/lib/i18n";
 
 // Pages publiées : les autres entrées du menu s'ajoutent quand leur contenu est prêt
-const PUBLIEES: PageKey[] = ["accueil"];
+const PUBLIEES: PageKey[] = ["accueil", "offre"];
 const MISE_A_JOUR = new Date("2026-12-17");
 
 export default function sitemap(): MetadataRoute.Sitemap {

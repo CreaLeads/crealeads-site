@@ -3,11 +3,12 @@
 // campagnes Meta d'août à novembre 2026) : ne rien ajouter qui ne soit pas vérifié.
 
 export const OFFRE = {
-  prixMensuel: 1000, // € / mois
-  fraisMiseEnRoute: 0,
-  engagementMois: 3,
-  garantieDemandesParMois: 15,
-  metier: "applicateurs de résine de sol",
+  prixMensuel: 1000, // € HT / mois
+  fraisSetup: 0,
+  engagement: false, // résiliable chaque mois
+  garantieDemandes: 15, // demandes qualifiées le premier mois, sinon premier mois remboursé
+  delaiRappelHeures: 24, // condition de la garantie : rappel des leads signalés via l'app
+  cible: "artisans du BTP et PME du bâtiment",
   zone: "Île-de-France",
 };
 
